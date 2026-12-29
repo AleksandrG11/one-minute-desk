@@ -29,7 +29,7 @@ h2{font-size:clamp(23px,3vw,32px)}h3{font-size:20px}
 .controls{padding:22px}
 .titlebar h2{font-size:21px}
 .buttons{gap:10px;flex-wrap:wrap}
-button,.go{font:600 14px/1.35 inherit;font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button,.go{font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 button:hover,.go:hover{filter:brightness(1.16);text-decoration:none}
 button:disabled{opacity:.4;pointer-events:none}
 button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -114,7 +114,7 @@ body>#printBody{display:block!important}
 .articleBody>main{display:block!important}.articleBody .go{display:none!important}
 #printBody *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-</style><style id="paper"></style><meta name="referrer" content="no-referrer"></head><body class="raw-picks"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#9beaaf"/><g stroke="#102516" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h8l3-4h6l3 4h8v19H6z"/><circle cx="20" cy="21" r="6"/></g></svg>Select Index</a><a href="./guide.html">Field guide ↗</a></nav><div class="intro"><div class="eyebrow">Photography / Proofing</div><h1>Match client picks to RAW files</h1><p>Compare proof names or frame numbers against your originals. Flag missing frames, duplicate requests and two-camera conflicts before editing.</p></div>
+</style><style id="paper"></style><meta property="og:image" content="https://aleksandrg11.github.io/one-minute-desk/raw-picks/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RAW pick list matcher — Match a client’s JPEG selection to camera originals and spot ambiguous names."><meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="no-referrer"></head><body class="raw-picks"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#9beaaf"/><g stroke="#102516" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h8l3-4h6l3 4h8v19H6z"/><circle cx="20" cy="21" r="6"/></g></svg>Select Index</a><a href="./guide.html">Field guide ↗</a></nav><div class="intro"><div class="eyebrow">Photography / Proofing</div><h1>Match client picks to RAW files</h1><p>Compare proof names or frame numbers against your originals. Flag missing frames, duplicate requests and two-camera conflicts before editing.</p></div>
 <div class="lab"><section class="controls"><div class="titlebar"><h2>File lists</h2><div class="buttons"><button class="quiet" id="sample">Example</button><button class="quiet" id="reset">Reset</button></div></div>
 <form id="inputs" novalidate></form><noscript>This tool needs JavaScript to generate your file on this device.</noscript>
 <div class="buttons"><button id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button><button id="print" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1"/></svg>Print</button></div>
@@ -149,6 +149,7 @@ const fields=[area('picks','Client picks · filenames or frame numbers','',3),fi
 const demo={picks:'AC_0842.jpg\n843, 844, 845, 846\n0842\nAC_0842.jpg',raw:'Cam-A/AC_0842.CR3\nCam-A/AC_0843.CR3\nCam-B/BC_0843.NEF\nCam-A/AC_0844.CR3\nCam-A/AC_0846.CR3\nCam-A/AC_0846.xmp\nCam-A/AC_0846.jpg'};
 async function readFiles(id,files){
  requireThat(files.length<=25000,'Select up to 25,000 files per pass.');
+ requireThat(files.every(f=>!/[\r\n]/.test(f.name)&&(id!=='importer'||!/[;,\t]/.test(f.name))),'Rename files that contain line breaks or list separators before importing them.');
  const names=files.map(f=>f.webkitRelativePath||f.name).join('\n');
  return ()=>{inputs[id==='importer'?'picks':'raw'].value=names};
 }
@@ -173,13 +174,16 @@ function make(v){
   }
  }
  const seen=new Set(),states={'Matched':0,'Conflict':0,'Missing':0,'Repeat':0};
+ let volume=0;
  const records=picks.map(p=>{
   const root=stem(p),useNum=v.rule==='frame'||v.rule==='strict'&&/^\d+$/.test(root),token=useNum?frame(root):key(root);
   const hits=(useNum?byNumber:byName).get(token)||[];
   const state=hits.length>1?'Conflict':!hits.length?'Missing':seen.has(hits[0])?'Repeat':'Matched';
   if(state==='Matched')seen.add(hits[0]);
   states[state]++;
-  return [p,state,hits.length,hits.length>24?'See inventory for '+token:hits.join(' | '),useNum?'Number':'Stem',token||''];
+  const paths=hits.length>24?'See inventory for '+token:hits.join(' | ');
+  volume+=paths.length;requireThat(volume<8000000,'The conflict list is too long. Select fewer picks or compare one camera at a time.');
+  return [p,state,hits.length,paths,useNum?'Number':'Stem',token||''];
  });
  const head=['Client pick','Status','Count','Original paths','Rule','Key'];
  const trouble=records.filter(r=>r[1]!=='Matched'),matches=records.filter(r=>r[1]==='Matched');

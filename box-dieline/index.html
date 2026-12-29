@@ -29,7 +29,7 @@ h2{font-size:clamp(23px,3vw,32px)}h3{font-size:20px}
 .controls{padding:22px}
 .titlebar h2{font-size:21px}
 .buttons{gap:10px;flex-wrap:wrap}
-button,.go{font:600 14px/1.35 inherit;font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button,.go{font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 button:hover,.go:hover{filter:brightness(1.16);text-decoration:none}
 button:disabled{opacity:.4;pointer-events:none}
 button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -114,7 +114,7 @@ body>#printBody{display:block!important}
 .articleBody>main{display:block!important}.articleBody .go{display:none!important}
 #printBody *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-</style><style id="paper"></style><meta name="referrer" content="no-referrer"></head><body class="box-dieline"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#174f78"/><g stroke="#ffffff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13 20 6l13 7v15l-13 7-13-7zM7 13l13 7 13-7M20 20v15M13 10l13 7v6"/></g></svg>Tabline</a><a href="./guide.html">Field guide ↗</a></nav><div class="intro"><div class="eyebrow">Packaging / Reverse tuck</div><h1>Tuck box template maker</h1><p>Set the face, depth and height of a paper carton. Download an actual-size SVG with separate cut and fold paths, or print a paper test.</p></div>
+</style><style id="paper"></style><meta property="og:image" content="https://aleksandrg11.github.io/one-minute-desk/box-dieline/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Box template maker — Turn three dimensions into a flat cutting pattern with tabs and fold lines."><meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="no-referrer"></head><body class="box-dieline"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#174f78"/><g stroke="#ffffff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13 20 6l13 7v15l-13 7-13-7zM7 13l13 7 13-7M20 20v15M13 10l13 7v6"/></g></svg>Tabline</a><a href="./guide.html">Field guide ↗</a></nav><div class="intro"><div class="eyebrow">Packaging / Reverse tuck</div><h1>Tuck box template maker</h1><p>Set the face, depth and height of a paper carton. Download an actual-size SVG with separate cut and fold paths, or print a paper test.</p></div>
 <div class="lab"><section class="controls"><div class="titlebar"><h2>Box dimensions</h2><div class="buttons"><button class="quiet" id="sample">Example</button><button class="quiet" id="reset">Reset</button></div></div>
 <form id="inputs" novalidate></form><noscript>This tool needs JavaScript to generate your file on this device.</noscript>
 <div class="buttons"><button id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download SVG</button><button id="print" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1"/></svg>Print</button></div>
@@ -145,7 +145,7 @@ let imported=null;
 const repeated=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 
 const product='box-dieline',ext='svg';
-const fields=[opt('unit','Measurements',{mm:'Millimeters',inch:'Inches'}),num('front','Face width',48,.08,500),num('depth','Box depth',24,.08,500),num('height','Box height',72,.08,600),num('glue','Glue tab',9,.08,75),num('lip','Tuck length',9,.08,75),opt('paper','Print paper',{A4:'A4 · 210 × 297 mm',Letter:'US Letter · 8½ × 11 in',A3:'A3 · 297 × 420 mm'})],demo={front:58,depth:28,height:82,glue:11,lip:12};
+const fields=[opt('unit','Measurements',{mm:'Millimeters',inch:'Inches'}),num('front','Face width',48,.07,600),num('depth','Box depth',24,.07,600),num('height','Box height',72,.08,600),num('glue','Glue tab',9,.07,75),num('lip','Tuck length',9,.07,75),opt('paper','Print paper',{A4:'A4 · 210 × 297 mm',Letter:'US Letter · 8½ × 11 in',A3:'A3 · 297 × 420 mm'})],demo={front:58,depth:28,height:82,glue:11,lip:12};
 function attach(){
  let before='mm';
  inputs.unit.addEventListener('input',()=>{
@@ -159,7 +159,7 @@ function attach(){
 function make(v){
  const k=v.unit==='inch'?25.4:1,[a,b,h,g,t]=[v.front,v.depth,v.height,v.glue,v.lip].map(n=>n*k);
  requireThat(a>=15&&b>=8&&h>=15&&Math.max(a,b,h)<=600,'Use a face and height of 15–600 mm and a depth of 8–600 mm.');
- requireThat(g>=2&&g<b&&t>=2&&t<h/2,'Tabs need at least 2 mm. Keep the glue tab narrower than the depth and the tuck shorter than half the height.');
+ requireThat(g>=1.9998&&g<b&&t>=1.9998&&t<h/2,'Tabs need at least 2 mm. Keep the glue tab narrower than the depth and the tuck shorter than half the height.');
  const W=2*(a+b)+g,H=h+2*(b+t),Y=b+t,B=Y+h;
  const shape=[],fold=[],ear=Math.min(a*.46,b*.8),bevel=Math.min(3,t*.4,a*.12);
  function edge(u,lid,s){
@@ -173,7 +173,7 @@ function make(v){
    shape.push([p(0,0),p(d,ear),p(b-d,ear),p(b,0)]);fold.push([p(0,0),p(b,0)]);
   }
  }
- edge(0,true,-1);edge(a,false,-1);edge(a+b*1+a,false,-1);edge(a,false,1);edge(a+b,true,1);edge(2*a+b,false,1);
+ edge(0,true,-1);edge(a,false,-1);edge(2*a+b,false,-1);edge(a,false,1);edge(a+b,true,1);edge(2*a+b,false,1);
  shape.push([[a+b,Y],[2*a+b,Y]],[[0,B],[a,B]],[[0,Y],[0,B]],[[W-g,Y],[W,Y+Math.min(g*.32,h*.2)],[W,B-Math.min(g*.32,h*.2)],[W-g,B]]);
  for(const u of [a,a+b,2*a+b,W-g])fold.push([[u,Y],[u,B]]);
  const paths=(items,id,color,style='')=>'<g id="'+id+'" fill="none" stroke="'+color+'" stroke-width="0.22" '+style+'>'+items.map(row=>'<path d="M'+row.map(pt=>pt.map(n=>f(n,5)).join(' ')).join('L')+'"/>').join('')+'</g>';

@@ -34,3 +34,22 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font
 :root,body{background:white!important;color:#161616!important;font-size:11pt;--line:#999;--brand:#202020!important;--ink:#111!important}header,.hero,.panel,.stage>.bar,.help,footer,#alert,.screen{display:none!important}.wrap,main,#studio,.stage,#paper,.sheet{display:block;margin:0;padding:0;background:none;box-shadow:none;max-height:none;overflow:visible;width:auto;border:0;max-width:none;border-radius:0}
 .sheet+.sheet{break-before:page}.sheet h2{font-size:22pt}h2,h3{break-after:avoid}.pairs{display:block}.tile,figure{display:inline-block;vertical-align:top;width:48%;margin:0 1% 4mm}.round-robin .tile,.pet-care .tile{width:100%;margin:0 0 3mm}.cal .yes{color:black;background:white;border:2px solid black}.bingo-kit .sheet{padding:9mm}.grid9{margin:7mm 0;gap:2mm}.cell{font-size:11pt;min-height:48mm;padding:2mm}.cell small{font-size:10pt}.puzzle{max-height:165mm}.photo-inventory img.snap{height:54mm}td,th{font-size:10pt}.move-box .tile{min-height:55mm}.words{font-size:10pt}
 }
+
+@media screen and (max-width:400px){label:has(input[type=date]){grid-column:1/-1}.controls button{font-size:.8rem}.mainlink{white-space:nowrap}}
+@media screen{
+.seat-plan .hero h1,.bread-timer .hero h1,.garden-dates .hero h1{font-style:italic}
+.seat-plan .hero svg{transform:rotate(4deg)}.seat-plan .sheet:first-child{outline:1px solid var(--line);outline-offset:-7px}
+.bingo-kit .stage,.classroom-words .stage{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:16px 16px}
+.bingo-kit .primary,.classroom-words .primary,.pet-care .primary{box-shadow:0 3px 0 var(--ink);border-radius:24px}
+.bingo-kit .sheet h2{color:var(--brand);font-size:2rem}.pet-care .sheet h2{color:var(--brand)}
+.round-robin .hero,.move-box .hero{border-bottom:2px solid var(--ink);margin-bottom:20px;padding-bottom:24px}
+.round-robin .stage{background:var(--ink)}.round-robin #count{color:white}.round-robin .stage button.primary{background:var(--accent);color:var(--ink)}
+.round-robin .tile h3{display:inline-block;background:var(--accent);padding:3px 10px;transform:skew(-5deg)}
+.shift-match .sheet h2,.shift-match .yes{font-variant-numeric:tabular-nums}.shift-match .tile h3{font-size:1.04rem}
+.bread-timer .sheet,.garden-dates .sheet{border-top:5px solid var(--brand)}.bread-timer .sheet td{padding-block:14px}
+.move-box .stage{background-color:#f4ead8;background-image:repeating-linear-gradient(135deg,transparent,transparent 6px,#d3bb8828 6px,#d3bb8828 8px)}.move-box .tile .face{background:var(--accent);display:inline-block;padding:0 5px;margin-bottom:6px}
+.photo-inventory .stage{background:#d5e5e9}.photo-inventory figure{background:white;box-shadow:0 4px 14px #162e4710}
+.garden-dates .sheet h3{color:var(--brand);font-style:italic;font-size:1.5rem}.garden-dates .sheet p{margin-bottom:18px}
+.classroom-words .sheet{border-top:6px solid var(--accent)}.classroom-words .words span{background:var(--soft);padding:3px 9px;border-radius:8px}
+}
+@media print{.reading .hero{display:block}.reading .hero svg,.reading .button,.reading .refs{display:none}.reading article{border:0;box-shadow:none;break-inside:avoid;padding:10px 0}}

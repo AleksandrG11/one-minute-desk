@@ -84,7 +84,10 @@ boot('<label class="wide upload">Open PDFs in filing order<input id="docs" type=
  const count=src.getPageCount();check(count>0&&pos-first+count<=500,'Use 1–500 pages total.');
  let start=pos;for(const p of await doc.copyPages(src,src.getPageIndices())){
  check(p.getRotation().angle%360===0,'Flatten page rotation before stamping '+f.name+'.');
- const r=p.getCropBox(),label=fmt(pos++),w=font.widthOfTextAtSize(label,size);check(r.width>w+2*inset&&r.height>size+2*inset,'Label does not fit. Reduce prefix, font size or inset.');
+ const crop=p.getCropBox(),media=p.getMediaBox(),x=Math.max(crop.x,media.x),y=Math.max(crop.y,media.y);
+ const r={x,y,width:Math.min(crop.x+crop.width,media.x+media.width)-x,height:Math.min(crop.y+crop.height,media.y+media.height)-y};
+ check(r.width>0&&r.height>0,'No visible page area in '+f.name+'. Check the page and crop boundaries.');
+ const label=fmt(pos++),w=font.widthOfTextAtSize(label,size);check(r.width>w+2*inset&&r.height>size+2*inset,'Label does not fit. Reduce prefix, font size or inset.');
  doc.addPage(p);p.drawText(label,{x:r.x+(corner.endsWith('right')?r.width-w-inset:inset),y:r.y+(corner.startsWith('Top')?r.height-inset-size:inset),size,font,color:rgb(0,0,0)})
  }rows.push([f.name,count,fmt(start),fmt(pos-1)])}
  const pdf=await doc.save();return result(stats([['Pages',pos-first],['First',fmt(first)],['Last',fmt(pos-1)]])+'<div class="stamp" style="align-items:'+(corner.startsWith('Top')?'flex-start':'flex-end')+';justify-content:'+(corner.endsWith('right')?'flex-end':'flex-start')+'">'+esc(fmt(first))+'</div>'+box('Position sketch only. Inspect the downloaded PDF for overlaps before sharing. Files are merged in the order below.')+table(rows),[file('stamped.pdf',pdf,'application/pdf'),list('bates-index',rows)],preview?'Sample PDF':'Stamped')

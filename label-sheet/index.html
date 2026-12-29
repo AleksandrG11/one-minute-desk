@@ -29,7 +29,7 @@ h2{font-size:clamp(23px,3vw,32px)}h3{font-size:20px}
 .controls{padding:22px}
 .titlebar h2{font-size:21px}
 .buttons{gap:10px;flex-wrap:wrap}
-button,.go{font:600 14px/1.35 inherit;font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button,.go{font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 button:hover,.go:hover{filter:brightness(1.16);text-decoration:none}
 button:disabled{opacity:.4;pointer-events:none}
 button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -114,7 +114,7 @@ body>#printBody{display:block!important}
 .articleBody>main{display:block!important}.articleBody .go{display:none!important}
 #printBody *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-</style><style id="paper"></style><meta name="referrer" content="no-referrer"></head><body class="label-sheet"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2448a5"/><g stroke="#ffffff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h26v21H7zM8 12l12 9 12-9M11 26h9"/></g></svg>Postleaf</a><a href="./guide.html">Field guide ↗</a></nav><div class="intro"><div class="eyebrow">Mail room / Batch printing</div><h1>Mailing label sheet maker</h1><p>Import a list of addresses, skip stickers you already used and print the rest. Choose a US Letter 30-up or European A4 21-up sheet.</p></div>
+</style><style id="paper"></style><meta property="og:image" content="https://aleksandrg11.github.io/one-minute-desk/label-sheet/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Label sheet maker — Lay out a batch of labels and skip spots that have already been used."><meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="no-referrer"></head><body class="label-sheet"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2448a5"/><g stroke="#ffffff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h26v21H7zM8 12l12 9 12-9M11 26h9"/></g></svg>Postleaf</a><a href="./guide.html">Field guide ↗</a></nav><div class="intro"><div class="eyebrow">Mail room / Batch printing</div><h1>Mailing label sheet maker</h1><p>Import a list of addresses, skip stickers you already used and print the rest. Choose a US Letter 30-up or European A4 21-up sheet.</p></div>
 <div class="lab"><section class="controls"><div class="titlebar"><h2>Sheet setup</h2><div class="buttons"><button class="quiet" id="sample">Example</button><button class="quiet" id="reset">Reset</button></div></div>
 <form id="inputs" novalidate></form><noscript>This tool needs JavaScript to generate your file on this device.</noscript>
 <div class="buttons"><button id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save sheet SVG</button><button id="print" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1"/></svg>Print</button></div>
@@ -152,7 +152,7 @@ function prepare(){current=0}
 async function readFiles(id,files){
  const a=files[0];requireThat(a.size<=500000,'Please use a CSV, TSV or text file up to 500 kB.');
  const text=await a.text(); requireThat(!/[\u0000\ufffd]/.test(text),'Save the file as UTF-8 text and try again.');
- return ()=>{inputs.data.value=text;current=0};
+ return ()=>{if(inputs.data.value===demo.data){if(+inputs.copies.value===demo.copies)inputs.copies.value=1;if(inputs.skip.value===demo.skip)inputs.skip.value=''}inputs.data.value=text;current=0};
 }
 function addresses(s){
  requireThat(s.length<500001,'Please keep this list under 500 kB.');
@@ -218,6 +218,7 @@ function make(v){
    const item=skipped?null:items[Math.floor(filled/v.copies)];
    let body='';
    if(item){
+    requireThat(item.length<=16&&item.every(s=>s.length<=500),'This label has too many lines or characters. Check the separator and shorten long fields.');
     const wid=Math.max(...item.map(s=>measure?measure.measureText(s).width/100:Array.from(s).length*.64));
     const font=Math.min(v.points*25.4/72,(w-6)/Math.max(1,wid),(h-5)/(item.length*1.22));
     requireThat(font>=6*25.4/72,'Row '+(Math.floor(filled/v.copies)+1)+' needs more room. Shorten long fields or spread them over fewer lines.');

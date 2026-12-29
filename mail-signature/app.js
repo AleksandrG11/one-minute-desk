@@ -77,10 +77,12 @@ boot(field('Company','company','Cedar Office')+field('Accent','accent','#1C6159'
  const color=val('accent');check(hex(color),'Select a colour.');
  const arr=rows('people','name,title,email,phone',200),saved=$('person').selectedIndex;
  let sigs=arr.map(([name,title,email,phone],i)=>{
- check(name&&/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email),'Row '+(i+2)+' needs a name and valid email address.');
+ const [mailbox,host,...extra]=email.split('@');
+ check(name&&email.length<=254&&mailbox.length<=64&&!extra.length&&host&&/^[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*$/i.test(mailbox)&&/\.[a-z]{2,63}$/i.test(host)&&host.split('.').every(s=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(s)),'Row '+(i+2)+' needs a name and valid email address.');
+ check(!(/^\+/.test(phone)&&/\(\s*0\s*\)/.test(phone)),'Row '+(i+2)+' contains an optional (0). Enter the exact international number to dial, such as +44 20 7123 1111.');
  check(!phone||/^\+?[\d ().-]{6,28}$/.test(phone)&&phone.replace(/\D/g,'').length>=6,'Check the phone number on row '+(i+2)+'.');
  const link=(href,text)=>'<a rel="noopener noreferrer" target="_blank" style="color:#243b48;text-decoration:underline" href="'+esc(href)+'">'+esc(text)+'</a>';
- return '<table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td style="font:14px/21px Arial,sans-serif;color:#243b48;'+(val('layout')==='Stacked'?'padding:10px 0;border-top':'padding:2px 12px;border-left')+':4px solid '+color+'"><strong style="font-size:18px">'+esc(name)+'</strong><br>'+[title,val('company')].filter(Boolean).map(esc).join(' · ')+'<br>'+link('mailto:'+email,email)+(phone?'<br>'+link('tel:'+phone.replace(/[^\d+]/g,''),phone):'')+(site?'<br>'+link(site.href,site.host):'')+'</td></tr></table>'
+ return '<table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td style="font:14px/21px Arial,sans-serif;color:#243b48;'+(val('layout')==='Stacked'?'padding:10px 0;border-top':'padding:2px 12px;border-left')+':4px solid '+color+'"><strong style="font-size:18px">'+esc(name)+'</strong><br>'+[title,val('company')].filter(Boolean).map(esc).join(' · ')+'<br>'+link('mailto:'+email.replaceAll('%','%25'),email)+(phone?'<br>'+link('tel:'+phone.replace(/[^\d+]/g,''),phone):'')+(site?'<br>'+link(site.href,site.host):'')+'</td></tr></table>'
  });
  $('person').innerHTML=arr.map(([name],j)=>'<option value="'+j+'">'+esc(name)+'</option>').join('');const i=$('person').selectedIndex=Math.max(0,Math.min(arr.length-1,saved));
  const doc=s=>'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Email signature</title><body>'+s+'</body></html>';

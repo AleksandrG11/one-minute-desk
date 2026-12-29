@@ -19,3 +19,8 @@ dialog{width:min(915px,95%);max-width:none;max-height:94dvh;border:0;padding:0;b
 #measure{border-bottom:0;margin-top:12px}#measure summary{font-size:.94rem;padding:12px 1px}#measure label{display:grid;grid-template-columns:100px auto;align-items:center;gap:8px;margin:4px 0;font-size:.92rem}#measure input{width:100%;margin:0;min-height:23px}#height{display:block;margin-top:6px;color:var(--sub);font-size:.875rem}
 #grid:before{top:var(--hair,12%)}#grid:after{top:var(--chin,73%)}
 @media(max-width:365px){.hero-inner h1{font-size:1.91rem}.hero-inner .meta{justify-content:flex-start;gap:12px}.meta span{font-size:.75rem}}
+
+/* Partial checks and lower-resolution print layouts. */
+.message.success{background:#e6f6eb;color:#12532e}
+#output.quality-warning{padding:10px 12px;border-radius:10px;background:#fff4df;color:#754308;line-height:1.5}
+#unsupported{max-width:32ch;padding:20px;text-align:center;color:#344565;line-height:1.5}
