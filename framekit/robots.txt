@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aleksandrg11.github.io/one-minute-desk/framekit/sitemap.xml

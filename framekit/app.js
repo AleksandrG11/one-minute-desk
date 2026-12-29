@@ -1,0 +1,162 @@
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const choose = $('mode'), dialog = $('studio'), nav = $('nav');
+$('menu').onclick = () => $('menu').setAttribute('aria-expanded',nav.classList.toggle('open'));
+function closeMenu(){nav.classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+nav.onclick=closeMenu;
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
+if (!dialog) return;
+const fileInput=$('file'), canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false,colorSpace:'srgb'}), mode=$('editMode'), zoom=$('zoom'), photo=$('original'), paper=$('paper');
+const root=new URL('.',document.currentScript.src);
+const refs={visa:'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html',usprint:'https://travel.state.gov/en/passports/apply/help/photos.html',usrenew:'https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html',uk:'https://www.gov.uk/photos-for-passports',ukprint:'https://www.gov.uk/photos-for-passports/photo-requirements'};
+const sizes={visa:[600,600],usprint:[600,600],ukprint:[420,540],eu:[420,540]};
+const warnings={visa:'Drag to centre your head. Use the top and bottom lines as a guide for hair and chin. Check the 50–69% head height yourself. No retouching.',usprint:'Centre your photo. Head height must be 1 to 1⅜ inches. Only use an unedited photo. For a paper application, submit one copy.',ukprint:'Use an already prepared 35 × 45 mm photo. No cropping here. Check that the head measures 29–34 mm. Submit two identical prints.',eu:'General 35 × 45 mm layout. Check the issuing authority’s rules first. Many countries require an approved photographer or secure digital transfer.'};
+const names={visa:'us-visa-600x600',usprint:'us-passport-2x2',ukprint:'uk-passport-35x45',eu:'35x45'};
+let asset=null, sourceURL=null, demo=false, asPDF=false, x=0, y=0, drag=null, token=0, saving=false, inputBytes=0, inputType='', attempt=0;
+const isCheck=()=>['uk','usrenew'].includes(mode.value);
+const isFixed=()=>mode.value==='ukprint';
+function flag(select){
+ const v=select.value;
+ select.parentNode.querySelector('.flag').className='flag '+(v.startsWith('uk')?'gb':v==='eu'?'other':'us');
+}
+function syncSelect(){
+ flag(choose);flag(mode);
+ const v=choose.value;
+ const pick=document.querySelector('.choose button');
+ pick.lastChild.nodeValue=['uk','usrenew'].includes(v)?' Check photo':' Choose photo';
+ const size=document.querySelector('.measure span');
+ if(size)size.textContent=({visa:'600 px',usprint:'2 × 2 in',ukprint:'35 × 45 mm',eu:'35 × 45 mm',uk:'Original file',usrenew:'Original file'})[v];
+}
+function feedback(msg='',success=false){
+ const target=dialog.open?$('editstatus'):$('status');
+ target.textContent=msg;target.hidden=!msg;target.classList.toggle('success',success);
+}
+function resetCrop(){
+ x=y=0;drag=null;zoom.value=1;
+ draw();
+}
+function draw(){
+ if(!asset||isCheck())return;
+ const {naturalWidth:w,naturalHeight:h}=asset;
+ const ratio=Math.max(canvas.width/w,canvas.height/h)*Number(zoom.value);
+ const dx=(w*ratio-canvas.width)/2,dy=(h*ratio-canvas.height)/2;
+ x=Math.min(dx,Math.max(-dx,x));y=Math.min(dy,Math.max(-dy,y));
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ if(isFixed())ctx.drawImage(asset,0,0,canvas.width,canvas.height);
+ else ctx.drawImage(asset,x-dx,y-dy,w*ratio,h*ratio);
+ if(!isFixed()) $('output').textContent=hint()+(ratio>1.005?' This crop enlarges your photo. A higher-resolution original is preferable.':'');
+}
+function hint(){
+ if(!asPDF)return '600 × 600 px JPEG · up to 240 KB. Check image quality after download.';
+ const small=canvas.width===420;
+ const n=(small?{'4x6':6,'10x15':6,A4:30,Letter:28}:{'4x6':2,'10x15':2,A4:15,Letter:15})[paper.value];
+ return n+' copies · '+(small?'35 × 45 mm':'2 × 2 inches')+'. Print at 100% (Actual size), with Fit to page off.';
+}
+function setFormat(pdf){
+ asPDF=pdf;
+ $('jpg').setAttribute('aria-pressed',String(!pdf));$('pdf').setAttribute('aria-pressed',String(pdf));
+ $('paperbox').hidden=!pdf;$('save').querySelector('span').textContent=pdf?'Download print PDF':'Download JPEG';
+ $('output').textContent=hint();draw();
+}
+function describe(){
+ if(!asset)return;
+ const v=mode.value,w=asset.naturalWidth,h=asset.naturalHeight;
+ const check=isCheck(),fixed=isFixed();
+ $('edithead').textContent=check?'Check the original':fixed?'Prepare a print sheet':'Frame your photo';
+ $('demo').hidden=!demo;$('official').hidden=!refs[v];$('official').href=refs[v]||'#';
+ $('stats').textContent='Original · '+w+' × '+h+' px'+(inputBytes?' · '+(inputBytes/1000).toFixed(1)+' KB':'');
+ $('grid').hidden=check||fixed||!$('guides').checked;
+ $('controls').hidden=$('lines').hidden=check||fixed;
+ $('unsupported').hidden=true;photo.hidden=!check;canvas.hidden=check;
+ $('savebox').hidden=check;$('tabs').hidden=v!=='visa';
+ $('save').disabled=false;feedback();
+ if(check){
+  if(photo.getAttribute('src')!==asset.src)photo.src=asset.src;
+  const min=v==='uk'?50000:54000;
+  const notes=[];
+  if(inputBytes && (inputBytes<min||inputBytes>10000000))notes.push('Outside the '+min/1000+' KB to 10 MB size range.');
+  if(v==='uk'&&(w<600||h<750))notes.push('Below the minimum 600 × 750 pixels.');
+  if(v==='usrenew'&&inputType==='image/webp')notes.push('WebP is not accepted. Use your original JPEG, PNG, HEIC or HEIF.');
+  $('instructions').textContent=(demo?'Sample preview. ':notes.length?notes.join(' ')+' ':'Within the size limits checked here. ')+(v==='uk'?'Do not crop your home photo. Include your head, shoulders and upper body. Use a photo taken in the last month.':'Use your unedited original, taken in the last six months. Crop it in the official application.')+' Review the official rules for composition and lighting. No edited file is needed.';
+  return;
+ }
+ photo.removeAttribute('src');
+ [canvas.width,canvas.height]=sizes[v];
+ canvas.classList.toggle('fixed',fixed);canvas.classList.toggle('tall',canvas.width===420);
+ $('instructions').textContent=warnings[v];
+ if(fixed&&Math.abs(w/h-35/45)>.0025){
+  $('savebox').hidden=true;canvas.hidden=true;photo.hidden=false;photo.src=asset.src;
+  feedback('Choose an existing 35 × 45 mm photo with a 7:9 ratio. This file has different proportions.'); return;
+ }
+ paper.value=v==='ukprint'||v==='eu'?'10x15':'4x6';
+ zoom.max=Math.max(2,Math.min(6,Math.min(w/canvas.width,h/canvas.height)*1.5));
+ resetCrop();setFormat(v!=='visa');
+}
+function clearPhoto(){
+ if(sourceURL)URL.revokeObjectURL(sourceURL);
+ sourceURL=null;asset=null;photo.removeAttribute('src');canvas.width=canvas.height=1;drag=null;
+}
+async function loadFile(file){
+ const id=++attempt;
+ const example=!file;feedback();
+ if(!example){
+  if(file.size>32*1024*1024)return feedback('Choose a photo under 32 MB.');
+  if(!file.size)return feedback('This file is empty. Choose a different photo.');
+  const a=new Uint8Array(await file.slice(0,14).arrayBuffer());
+  const match=(i,str)=>[...str].every((v,j)=>a[i+j]===v.charCodeAt());
+  const type=a[0]===255&&a[1]===216&&a[2]===255?'image/jpeg':a[0]===137&&match(1,'PNG')?'image/png':match(0,'RIFF')&&match(8,'WEBP')?'image/webp':match(4,'ftyp')&&['heic','heix','mif1','hevc','heif'].some(t=>match(8,t))?'image/heic':'';
+  if(!type)return feedback('Choose a JPEG, PNG, WebP or a supported HEIC photo.');
+  file=file.slice(0,file.size,type);
+ }
+ const url=example?new URL('example.jpg',root).href:URL.createObjectURL(file);
+ const img=new Image();
+ img.src=url;
+ try{await img.decode();if(img.naturalHeight*img.naturalWidth>64000000)throw Error('size')}
+ catch(e){
+  if(!example)URL.revokeObjectURL(url);
+  if(id===attempt)feedback(e.message==='size'?'Choose a photo below 64 megapixels.':'Cannot read this photo. Try an original JPEG or PNG. HEIC support depends on your browser.');
+  return;
+ }
+ if(id!==attempt){if(!example)URL.revokeObjectURL(url);return}
+ token++;clearPhoto();asset=img;inputBytes=file?.size||0;inputType=file?.type||'image/jpeg';demo=example;sourceURL=example?null:url;
+ mode.value=choose.value;syncSelect();if(!dialog.open)dialog.showModal();
+ describe();dialog.scrollTop=0;
+}
+choose.onchange=syncSelect;syncSelect();
+mode.onchange=()=>{token++;choose.value=mode.value;syncSelect();describe()};
+$('close').onclick=()=>dialog.close();
+dialog.onclose=()=>{attempt++;token++;clearPhoto();fileInput.value='';feedback()};
+dialog.addEventListener('click',ev=>{if(ev.target===dialog){let r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
+for(const b of document.querySelectorAll('[data-pick]'))b.onclick=()=>{fileInput.value='';fileInput.click()};
+for(const b of document.querySelectorAll('[data-sample]'))b.onclick=()=>loadFile();
+fileInput.onchange=()=>{if(fileInput.files[0])loadFile(fileInput.files[0]).catch(()=>feedback('Unable to read this image. Choose another photo.'))};
+document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
+document.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();loadFile(e.dataTransfer.files[0]).catch(()=>feedback('Unable to read this image.'))}});
+zoom.oninput=draw;$('guides').onchange=()=>{$('grid').hidden=!$('guides').checked};$('reset').onclick=resetCrop;
+canvas.onpointerdown=e=>{if(isFixed()||isCheck()||drag)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,e.pointerId]};
+canvas.onpointermove=e=>{if(!drag||e.pointerId!==drag[4])return;
+ const scale=canvas.width/canvas.getBoundingClientRect().width;
+ x=drag[2]+(e.clientX-drag[0])*scale;y=drag[3]+(e.clientY-drag[1])*scale;draw()};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null};
+canvas.onkeydown=e=>{if(isFixed()||isCheck())return;const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();x+=a[0]*(e.shiftKey?10:2);y+=a[1]*(e.shiftKey?10:2);draw()}};
+$('jpg').onclick=()=>setFormat(false);$('pdf').onclick=()=>setFormat(true);paper.onchange=()=>setFormat(true);
+$('save').onclick=async()=>{
+ if(!asset||saving||isCheck()||$('savebox').hidden)return;
+ saving=true;$('save').disabled=true;feedback();
+ const id=token, v=mode.value, pdf=asPDF, small=canvas.width===420, page=paper.value;
+ try{
+  const snapshot=document.createElement('canvas');snapshot.width=canvas.width;snapshot.height=canvas.height;snapshot.getContext('2d',{alpha:false}).drawImage(canvas,0,0);
+  const jpg=await PortraitExport.jpeg(snapshot,pdf?0:240000);
+  const blob=pdf?await PortraitExport.sheet(jpg,small?35:50.8,small?45:50.8,page):jpg;
+  if(id!==token||!dialog.open)return;
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='framekit-'+(demo?'sample-':'')+names[v]+(pdf?'-'+page+'.pdf':'.jpg');
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  const warn=!pdf&&jpg.size<54000;
+  feedback((pdf?blob.copies+' photos · PDF': '600 × 600 JPEG')+' · '+(blob.size/1000).toFixed(1)+' KB. '+(warn?'May exceed the recommended 20:1 compression ratio. Check the original.':'Check the saved file before use.'),!warn);
+ }catch(err){if(id===token)feedback(err.message||'Unable to export. Please try another image.')}
+ finally{saving=false;$('save').disabled=false}
+};
+})();
