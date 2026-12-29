@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -94,6 +95,6 @@ function build(d){
  items.sort((a,b)=>a[0]-b[0]);const groups=new Map();
  items.forEach(([t,name,job])=>{let m=new Date(t).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});if(!groups.has(m))groups.set(m,[]);groups.get(m).push([fmt(t),name,job])});
  let title=d.title||'Planting calendar';
- return {summary:`${crops.length} crops · ${items.length} tasks`,html:`<div class="sheet"><div class="small">Last frost estimate · ${fmt(frost,true)}</div><h2>${esc(title)}</h2><p>Extra delay · ${buffer} days</p>${[...groups].map(([m,rows])=>`<section><h3>${m}</h3>${table(['Date','Crop','Task'],rows)}<br></section>`).join('')}<p class="muted">Check the weather and your seed packet before planting out.</p></div>`,note:items[0][0]<date(iso(now()))?'Some dates have passed. Check the selected frost year.':'',files:[['planting.ics',()=>ics(items.map(([t,name,job])=>[job+' · '+name,t]))],['planting.csv',csv([['Date','Crop','Task'],...items.map(([t,name,job])=>[iso(t),name,job])])]]}
+ return {summary:`${amount(crops.length,'crop')} · ${amount(items.length,'task')}`,html:`<div class="sheet"><div class="small">Last frost estimate · ${fmt(frost,true)}</div><h2>${esc(title)}</h2><p>Extra delay · ${amount(buffer,'day')}</p>${[...groups].map(([m,rows])=>`<section><h3>${m}</h3>${table(['Date','Crop','Task'],rows)}<br></section>`).join('')}<p class="muted">Check the weather and your seed packet before planting out.</p></div>`,note:items[0][0]<date(iso(now()))?'Some dates have passed. Check the selected frost year.':'',files:[['planting.ics',()=>ics(items.map(([t,name,job])=>[job+' · '+name,t]))],['planting.csv',csv([['Date','Crop','Task'],...items.map(([t,name,job])=>[iso(t),name,job])])]]}
 }
 init();

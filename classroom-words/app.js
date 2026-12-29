@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -118,6 +119,6 @@ function build(d,s){
   return `<svg xmlns="http://www.w3.org/2000/svg" class="puzzle" viewBox="0 0 ${w} ${h}" role="img" aria-label="${show?'Answer key':'Letter grid'}" font-family="Arial, sans-serif" text-anchor="middle" fill="#22264c"><rect width="${w}" height="${h}" fill="white"/>${file?`<text x="${w/2}" y="25" font-size="${Math.min(19,1.6*w/title.length)}">${esc(title)}</text><text x="${w/2}" y="49" font-size="${Math.min(14,w/22)}">${show?'Answer key':dir}</text>`:''}<g transform="translate(25 ${file?88:25})" font-size="19">${show?s.paths.map(({x,y,ex,ey})=>`<line x1="${30*x}" x2="${30*ex}" y1="${30*y}" y2="${30*ey}" stroke="#ffd55c" stroke-width="24" stroke-opacity=".7" stroke-linecap="round"/>`).join(''):''}${s.cells.map((x,i)=>`<text x="${i%n*30}" y="${Math.floor(i/n)*30+7}">${esc(x)}</text>`).join('')}</g>${file?words.map((x,i)=>`<text x="${w*(i%3+.5)/3}" y="${w+83+24*Math.floor(i/3)}" font-size="${Math.min(15,w/(3.1*x.length))}">${esc(x)}</text>`).join(''):''}</svg>`
  }
  function page(show){return `<div class="sheet"><div class="small">${show?'Teacher · answer key':'Name ______________________'}</div><h2>${esc(title)}</h2><p>${dir}</p>${svg(show)}<div class="words">${words.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`}
- return {summary:`${n} × ${n} · ${words.length} words`,buttons:'<button data-do="shuffle">Shuffle</button>',act(){s.key=null},html:(d.output==='key'?'':page(false))+(d.output==='student'?'':page(true)),files:[['word-search.svg',()=>svg(false,true),'Grid SVG'],['answer-key.svg',()=>svg(true,true),'Key SVG']]}
+ return {summary:`${n} × ${n} · ${amount(words.length,'word')}`,buttons:'<button data-do="shuffle">Shuffle</button>',act(){s.key=null},html:(d.output==='key'?'':page(false))+(d.output==='student'?'':page(true)),files:[['word-search.svg',()=>svg(false,true),'Grid SVG'],['answer-key.svg',()=>svg(true,true),'Key SVG']]}
 }
 init();

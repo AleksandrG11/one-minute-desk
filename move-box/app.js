@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -97,6 +98,6 @@ function build(d){
  required(selected.every(x=>ids.has(x)),'Check the IDs to reprint against your list.');
  let flags=x=>[x.includes('first')||x.includes('both')?'OPEN FIRST':'',x.includes('fragile')||x.includes('both')?'FRAGILE':''].filter(Boolean).join(' · '),tag=n=>'#'+String(n).padStart(3,'0');
  let sorted=boxes.slice().sort((a,b)=>a[1].localeCompare(b[1],'en')||a[0]-b[0]);
- return{summary:`${selected.length} labels · ${boxes.length} boxes`,html:`<div class="sheet"><div class="pairs">${boxes.filter(b=>selected.includes(b[0])).map(([id,room,items,x])=>`<div class="tile"><div class="face">${tag(id)}</div><h3>${esc(room)}</h3>${d.mode==='show'?`<p>${esc(items)}</p>`:''}<b>${flags(x)||'STANDARD'}</b></div>`).join('')}</div></div><div class="sheet"><div class="small">Private · ${boxes.length} boxes</div><h2>Room inventory</h2>${table(['Box','Room','Contents','Handling'],sorted.map(([id,room,items,x])=>[tag(id),room,items,flags(x)]))}</div>`,files:[['box-index.csv',csv([['ID','Room','Contents','Handling'],...boxes])]]}
+ return{summary:`${amount(selected.length,'label')} · ${amount(boxes.length,'box','boxes')}`,html:`<div class="sheet"><div class="pairs">${boxes.filter(b=>selected.includes(b[0])).map(([id,room,items,x])=>`<div class="tile"><div class="face">${tag(id)}</div><h3>${esc(room)}</h3>${d.mode==='show'?`<p>${esc(items)}</p>`:''}<b>${flags(x)||'STANDARD'}</b></div>`).join('')}</div></div><div class="sheet"><div class="small">Private · ${amount(boxes.length,'box','boxes')}</div><h2>Room inventory</h2>${table(['Box','Room','Contents','Handling'],sorted.map(([id,room,items,x])=>[tag(id),room,items,flags(x)]))}</div>`,files:[['box-index.csv',csv([['ID','Room','Contents','Handling'],...boxes])]]}
 }
 init();

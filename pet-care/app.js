@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -91,6 +92,6 @@ function build(d){
  let details=[['Owner',d.owner],['Backup',d.backup||'—'],['Veterinary contacts',d.vet],['Care instructions',d.health],['House notes',d.notes||'—']];
  let sample=/555-01\d\d/.test([d.owner,d.backup,d.vet].join(' '))?'Demo contacts · Replace before sharing.':'';
  let days=range(n).map(i=>a+i*day);
- return{summary:`${n} days · ${n*tasks.length} visits`,html:`<div class="sheet"><div class="small">${esc(sample||'Care handover')}</div><h2>${esc(d.pet)}</h2><p>${fmt(a,true)} – ${fmt(z,true)}</p>${details.map(([h,x])=>`<div class="tile"><b>${h}</b><p>${esc(x)}</p></div>`).join('')}<h3>Every day</h3>${table(['Time','Routine'],tasks)}</div>`+days.map(t=>`<div class="sheet"><div class="small">${esc(d.pet)}</div><h2>${fmt(t,true)}</h2>${table(['Time','Task','Done / initials'],tasks.map(r=>[...r,'□  _______']))}<p>Notes for the owner</p><p>__________________________________</p><p>__________________________________</p></div>`).join(''),files:[['pet-care.txt',[sample,d.pet,fmt(a,true)+' – '+fmt(z,true),...details.map(x=>x.join('\n')),...days.map(t=>fmt(t,true)+'\n'+tasks.map(x=>'[ ] '+x.join(' · ')).join('\n'))].join('\n\n')]],note:sample}
+ return{summary:`${amount(n,'day')} · ${amount(n*tasks.length,'visit')}`,html:`<div class="sheet"><div class="small">${esc(sample||'Care handover')}</div><h2>${esc(d.pet)}</h2><p>${fmt(a,true)} – ${fmt(z,true)}</p>${details.map(([h,x])=>`<div class="tile"><b>${h}</b><p>${esc(x)}</p></div>`).join('')}<h3>Every day</h3>${table(['Time','Routine'],tasks)}</div>`+days.map(t=>`<div class="sheet"><div class="small">${esc(d.pet)}</div><h2>${fmt(t,true)}</h2>${table(['Time','Task','Done / initials'],tasks.map(r=>[...r,'□  _______']))}<p>Notes for the owner</p><p>__________________________________</p><p>__________________________________</p></div>`).join(''),files:[['pet-care.txt',[sample,d.pet,fmt(a,true)+' – '+fmt(z,true),...details.map(x=>x.join('\n')),...days.map(t=>fmt(t,true)+'\n'+tasks.map(x=>'[ ] '+x.join(' · ')).join('\n'))].join('\n\n')]],note:sample}
 }
 init();

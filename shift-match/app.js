@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -94,6 +95,6 @@ function build(d){
  });
  const keep=runs.filter(([a,b])=>(b-a)/day>=minimum),hits=new Set(keep.flatMap(([a,b])=>range((b-a)/day).map(i=>a+i*day))),rows=keep.map(([a,b])=>[fmt(a,true),fmt(b-day,true),(b-a)/day]);
  let calendars=[...months].map(([m,dates])=>`<div class="tile"><h3>${new Date(dates[0]).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</h3><div class="cal">${[...'MTWTFSS'].map(x=>`<b>${x}</b>`).join('')}${'<i></i>'.repeat((new Date(dates[0]).getUTCDay()+6)%7)}${dates.map(t=>`<span class="${hits.has(t)?'yes':'other'}">${new Date(t).getUTCDate()}</span>`).join('')}</div></div>`).join('');
- return {summary:`${hits.size} days · ${keep.length} breaks`,html:`<div class="sheet"><div class="small">${fmt(start,true)} – ${fmt(start+(n-1)*day,true)}</div><h2>Time together</h2><p>• Both off for at least ${minimum} day(s)</p><div class="pairs">${calendars}</div></div><div class="sheet"><h2>Shared breaks</h2>${rows.length?table(['First day','Last day','Days'],rows):'No qualifying breaks in this window.'}</div>`,files:keep.length?[['days-off.ics',()=>ics(keep.map(([a,b])=>['Day off together',a,b]))],['days-off.csv',csv([['First','Last','Days'],...keep.map(([a,b])=>[iso(a),iso(b-day),(b-a)/day])])]]:[],note:!hits.size?`${result.filter(Boolean).length} shared dates before the minimum filter. Try another range or a shorter minimum.`:''}
+ return {summary:`${amount(hits.size,'day')} · ${amount(keep.length,'break')}`,html:`<div class="sheet"><div class="small">${fmt(start,true)} – ${fmt(start+(n-1)*day,true)}</div><h2>Time together</h2><p>• Both off for at least ${minimum} day(s)</p><div class="pairs">${calendars}</div></div><div class="sheet"><h2>Shared breaks</h2>${rows.length?table(['First day','Last day','Days'],rows):'No qualifying breaks in this window.'}</div>`,files:keep.length?[['days-off.ics',()=>ics(keep.map(([a,b])=>['Day off together',a,b]))],['days-off.csv',csv([['First','Last','Days'],...keep.map(([a,b])=>[iso(a),iso(b-day),(b-a)/day])])]]:[],note:!hits.size?`${result.filter(Boolean).length} shared dates before the minimum filter. Try another range or a shorter minimum.`:''}
 }
 init();

@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -90,6 +91,6 @@ function build(d,s){
  const key=JSON.stringify(prompts)+n;
  if(key!==s.key){let seen=new Set();s.deck=[];while(s.deck.length<n){let arr=shuffle(range(prompts.length)).slice(0,9);if(seen.has(arr.join()))continue;seen.add(arr.join());s.deck.push(arr.map(i=>prompts[i]))}s.key=key}
  let label=d.mode==='en'?'Find a guest who…':d.mode==='de'?'Finde jemanden, der…':'Find a guest who… / Finde jemanden, der…';
- return {summary:`${n} unique layouts`,html:s.deck.map((card,i)=>`<div class="sheet"><div class="small">Bingo · ${i+1} / ${n}</div><h2>${esc(d.title||'Bingo')}</h2><p>${label}</p><div class="grid9">${card.map(([en,de])=>`<div class="cell"><span lang="${d.mode==='de'?'de':'en'}">${esc(en)}</span>${de?`<small lang="de">${esc(de)}</small>`:''}</div>`).join('')}</div><p>${d.mode==='de'?'':'Write a different name in each square. Three in a line wins!'}${d.mode==='en'?'':'<br><span lang="de">Jedes Feld ein anderer Name. Drei in einer Reihe gewinnen!</span>'}</p></div>`).join(''),buttons:'<button data-do="shuffle">Shuffle</button>',act(){s.key=null},note:prompts.flat().some(p=>p.length>36)?'Some phrases are long. Check the print preview before printing the full set.':'',files:[['bingo-cards.csv',csv([['Card',...range(9).map(i=>'Square '+(i+1))],...s.deck.map((a,i)=>[i+1,...a.map(p=>p.join(' / '))])])]]}
+ return {summary:`${amount(n,'unique layout')}`,html:s.deck.map((card,i)=>`<div class="sheet"><div class="small">Bingo · ${i+1} / ${n}</div><h2>${esc(d.title||'Bingo')}</h2><p>${label}</p><div class="grid9">${card.map(([en,de])=>`<div class="cell"><span lang="${d.mode==='de'?'de':'en'}">${esc(en)}</span>${de?`<small lang="de">${esc(de)}</small>`:''}</div>`).join('')}</div><p>${d.mode==='de'?'':'Write a different name in each square. Three in a line wins!'}${d.mode==='en'?'':'<br><span lang="de">Jedes Feld ein anderer Name. Drei in einer Reihe gewinnen!</span>'}</p></div>`).join(''),buttons:'<button data-do="shuffle">Shuffle</button>',act(){s.key=null},note:prompts.flat().some(p=>p.length>36)?'Some phrases are long. Check the print preview before printing the full set.':'',files:[['bingo-cards.csv',csv([['Card',...range(9).map(i=>'Square '+(i+1))],...s.deck.map((a,i)=>[i+1,...a.map(p=>p.join(' / '))])])]]}
 }
 init();

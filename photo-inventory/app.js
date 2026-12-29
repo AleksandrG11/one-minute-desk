@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -117,6 +118,6 @@ function build(d,s){
  required(d.title&&d.notes.length<=1600,'Give this property a name and keep general notes within 1,600 characters.');
  const html=`<div class="sheet"><div class="small">${demo?'Example sketches · ':''}${esc(d.kind)} · ${time}</div><h2>${esc(d.title)}</h2><p>${esc(d.notes)}</p>${[...groups].map(([room,arr])=>`<h3>${esc(room)}</h3><div class="pairs">${arr.map(([id,p,note])=>`<figure><img class="snap" alt="Photo ${id}" src="${p.src}"><figcaption><b>${id} · ${esc(p.name)}</b><p>${esc(note||'No note recorded')}</p></figcaption></figure>`).join('')}</div>`).join('')}<p>Reviewed by ____________________ &nbsp; Date ______________</p></div>`;
  let save=()=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.title)} · ${time}</title><style>body{font:16px/1.45 Arial;color:#18374b;margin:5% auto;max-width:900px;padding:15px;overflow-wrap:anywhere}p{white-space:pre-line}.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:15px}figure{margin:0;padding:10px;border:1px solid #cedeeb;break-inside:avoid}img{width:100%;height:240px;object-fit:contain}h3{break-after:avoid}@media print{.pairs{display:block}figure{display:inline-block;width:44%;vertical-align:top;margin:1%}img{height:54mm}}</style><body>${html}</body></html>`;
- return{summary:`${ids.size} images · ${groups.size} rooms`,html,files:[['room-report.html',save,'Save report']],note:demo?'Demo sketches only. Add your own images and verify the property details.':`${photos.length} photos loaded. Saved reports use reduced copies, up to 1,200 px. Keep the originals.`}
+ return{summary:`${amount(ids.size,'image')} · ${amount(groups.size,'room')}`,html,files:[['room-report.html',save,'Save report']],note:demo?'Demo sketches only. Add your own images and verify the property details.':`${amount(photos.length,'photo')} loaded. Saved reports use reduced copies, up to 1,200 px. Keep the originals.`}
 }
 init();

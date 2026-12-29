@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -98,6 +99,6 @@ function build(d){
   tables[i].push(...a.list)
  }
  const assignments=tables.flatMap((a,i)=>a.map(row=>[...row,i+1])),alpha=assignments.slice().sort((a,b)=>a[0].localeCompare(b[0],'en'));
- return {summary:`${rows.length} guests · ${n*cap-rows.length} seats open`,html:`<div class="sheet"><div class="small">Please take your seat</div><h2>${esc(d.title||'Our reception')}</h2><div class="pairs">${tables.map((a,i)=>`<section class="tile"><h3>Table ${i+1}</h3>${a.map(([p])=>`<p>${esc(p)}</p>`).join('')||'Open'}</section>`).join('')}</div></div><div class="sheet"><h2>Find your table</h2>${table(['Guest','Table'],alpha.map(a=>[a[0],a[2]]))}</div>`,files:[['seating.csv',csv([['Name','Group','Table'],...assignments])]],note:uniq(rows.map(x=>x[0].toLowerCase())).length<rows.length?'Some guests have the same name. Add initials to help them find their table.':''}
+ return {summary:`${amount(rows.length,'guest')} · ${amount(n*cap-rows.length,'seat')} open`,html:`<div class="sheet"><div class="small">Please take your seat</div><h2>${esc(d.title||'Our reception')}</h2><div class="pairs">${tables.map((a,i)=>`<section class="tile"><h3>Table ${i+1}</h3>${a.map(([p])=>`<p>${esc(p)}</p>`).join('')||'Open'}</section>`).join('')}</div></div><div class="sheet"><h2>Find your table</h2>${table(['Guest','Table'],alpha.map(a=>[a[0],a[2]]))}</div>`,files:[['seating.csv',csv([['Name','Group','Table'],...assignments])]],note:uniq(rows.map(x=>x[0].toLowerCase())).length<rows.length?'Some guests have the same name. Add initials to help them find their table.':''}
 }
 init();

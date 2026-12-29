@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -107,7 +108,7 @@ function build(d){
   for(let j=0;j<pairs.length;j+=2){let a=unitsOf(pairs[j]),b=unitsOf(pairs[j+1]);matches.push([j/2+1,a,b,'___ : ___']);data.push([i+1,j/2+1,a,b,'','',rest])}
   html+=`<section class="tile"><h3>Round ${i+1}</h3>${table(['Court','Side A','Side B','Score'],matches)}${rest?`<p>Rest · ${esc(rest)}</p>`:''}</section>`
  }
- let summary=`${data.length} games · ${Math.min(...count)}–${Math.max(...count)} per player`;
- return {summary,html:`<div class="sheet"><span class="small">${fixed?'Fixed teams':'Partner rotation'}</span><h2>Match sheet</h2><p>${summary}${fixed?'':` · ${repeats} repeated partnerships`}</p>${html}</div><div class="sheet"><h2>Player check</h2>${table(['Player','Games','Rests'],p.map((x,i)=>[x,count[i],r-count[i]]))}</div>`,note:fixed?'A full cycle takes '+((units.length%2?units.length:units.length-1)*Math.ceil(Math.floor(units.length/2)/c))+' rounds. Partial waves can leave a court empty.':repeats?`${repeats} partnerships repeat. Reduce rounds or try a different player order.`:'',files:[['court-schedule.csv',csv([['Round','Court','Side A','Side B','Score A','Score B','Rest'],...data])]]}
+ let summary=`${amount(data.length,'game')} · ${Math.min(...count)}–${Math.max(...count)} per player`;
+ return {summary,html:`<div class="sheet"><span class="small">${fixed?'Fixed teams':'Partner rotation'}</span><h2>Match sheet</h2><p>${summary}${fixed?'':` · ${amount(repeats,'repeated partnership')}`}</p>${html}</div><div class="sheet"><h2>Player check</h2>${table(['Player','Games','Rests'],p.map((x,i)=>[x,count[i],r-count[i]]))}</div>`,note:fixed?'A full cycle takes '+((units.length%2?units.length:units.length-1)*Math.ceil(Math.floor(units.length/2)/c))+' rounds. Partial waves can leave a court empty.':repeats?`${amount(repeats,'partnership')} ${repeats===1?'repeats':'repeat'}. Reduce rounds or try a different player order.`:'',files:[['court-schedule.csv',csv([['Round','Court','Side A','Side B','Score A','Score B','Rest'],...data])]]}
 }
 init();

@@ -11,6 +11,7 @@ const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[<>&"']/g,c
  now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).getTime(),
  stamp=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z',
  shuffle=a=>{let copy=[...a];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[copy[k],copy[j]]=[copy[j],copy[k]]}return copy}
+function amount(n,one,more=one+'s'){return n+' '+(n===1?one:more)}
 function ics(events,allDay=true){
  const dt=t=>allDay?';VALUE=DATE:'+iso(t).replaceAll('-',''):':'+stamp(t);
  function fold(s){let k=0;return Array.from(s,c=>{k+=new TextEncoder().encode(c).length;if(k>73){k=new TextEncoder().encode(c).length+1;return '\r\n '+c}return c}).join('')}
@@ -93,6 +94,6 @@ function build(d){
  }
  stages.sort((a,b)=>a[1]-b[1]);let time=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),total=(end-cursor)/60000;
  const title=d.title||'Bread',rows=stages.map(([label,a,b])=>[time(a),label,((b-a)/60000)+' min']);rows.push([time(end),'Slice','—']);
- return {summary:`${Math.floor(total/60)} h ${total%60} min · ${stages.length} stages`,html:`<div class="sheet"><div class="small">${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)} · ${new Date(end).getFullYear()}</div><h2>${esc(title)}</h2><p>Start ${time(cursor)}</p>${table(['Start','Stage','Duration'],rows)}<p class="muted">Preheating runs in parallel with the final proof. Check the dough as it rises and adjust your plan if needed.</p></div>`,files:[['bread-plan.ics',()=>ics(stages.concat([['Slice',end,end+60000]]).map(([l,a,b])=>[title+' · '+l,a,b]),false)],['bread-plan.csv',csv([['Start','Stage','Duration'],...rows])]],note:cursor<Date.now()?'Your first stage is in the past. Choose a later serving time to start a new loaf.':''}
+ return {summary:`${Math.floor(total/60)} h ${total%60} min · ${amount(stages.length,'stage')}`,html:`<div class="sheet"><div class="small">${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)} · ${new Date(end).getFullYear()}</div><h2>${esc(title)}</h2><p>Start ${time(cursor)}</p>${table(['Start','Stage','Duration'],rows)}<p class="muted">Preheating runs in parallel with the final proof. Check the dough as it rises and adjust your plan if needed.</p></div>`,files:[['bread-plan.ics',()=>ics(stages.concat([['Slice',end,end+60000]]).map(([l,a,b])=>[title+' · '+l,a,b]),false)],['bread-plan.csv',csv([['Start','Stage','Duration'],...rows])]],note:cursor<Date.now()?'Your first stage is in the past. Choose a later serving time to start a new loaf.':''}
 }
 init();
