@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Mailing label sheet maker | Postleaf</title><meta name="description" content="Import a list of addresses, skip stickers you already used and print the rest. Choose a US Letter 30-up or European A4 21-up sheet."><meta name="theme-color" content="#f3f5fb">
+<link rel="canonical" href="https://aleksandrg11.github.io/one-minute-desk/label-sheet/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%232448a5%22%2F%3E%3Cg%20stroke%3D%22%23ffffff%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2010h26v21H7zM8%2012l12%209%2012-9M11%2026h9%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta property="og:title" content="Mailing label sheet maker"><meta property="og:description" content="Import a list of addresses, skip stickers you already used and print the rest. Choose a US Letter 30-up or European A4 21-up sheet."><meta property="og:type" content="website"><meta property="og:url" content="https://aleksandrg11.github.io/one-minute-desk/label-sheet/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mailing label sheet maker", "url": "https://aleksandrg11.github.io/one-minute-desk/label-sheet/", "description": "Import a list of addresses, skip stickers you already used and print the rest. Choose a US Letter 30-up or European A4 21-up sheet.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I skip labels 1, 2, 3 and 5?", "acceptedAnswer": {"@type": "Answer", "text": "Enter 1-3, 5 or select those slots on the first sheet. The first recipient starts at position 4. With two copies, the second label moves to position 6. Further sheets start at position 1."}}, {"@type": "Question", "name": "Can I save all sheets as one file?", "acceptedAnswer": {"@type": "Answer", "text": "Use Print and select Save as PDF to combine every sheet. Download saves the current sheet as an SVG. Neither output includes the preview outlines."}}, {"@type": "Question", "name": "Can partially used sheets go through my printer?", "acceptedAnswer": {"@type": "Answer", "text": "Check the printer and stock instructions first. Some manufacturers prohibit a second pass. Use fresh stock if the backing is damaged, labels lift or the printer does not allow refeeding."}}]}</script><style>:root{--paper:#f3f5fb;--ink:#122952;--card:#ffffff;--line:#d3dae8;--accent:#2448a5;--on:#ffffff;--mat:#e2e6f0;--radius:15px}*{box-sizing:border-box}
+[hidden],#printBody{display:none!important}
+html{color-scheme:light}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{width:min(1180px,92%);margin:auto}
+nav,.logo,.titlebar,.buttons,.footer,.sectionhead,.legal{display:flex;align-items:center;gap:14px}
+nav,.titlebar,.footer,.sectionhead,.legal{justify-content:space-between}
+nav{min-height:76px;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:4px}
+nav>a,.footer>a,.logo{text-decoration:none;font-weight:660;font-size:14px}
+a:hover{text-decoration:underline}
+.logo{letter-spacing:-1px;color:var(--ink);font-size:23px;line-height:1;gap:10px}
+.logo svg{width:36px;height:36px}
+.intro{padding:38px 0 30px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.041em;text-wrap:balance}
+h1{font-size:clamp(36px,5.1vw,62px);font-weight:680;margin:9px 0 12px}
+h2{font-size:clamp(23px,3vw,32px)}h3{font-size:20px}
+.intro p{font-size:17px;max-width:79ch;opacity:.83}
+.eyebrow{font-weight:700;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;font-size:11px}
+.lab{display:grid;grid-template-columns:366px minmax(0,1fr);gap:22px;align-items:start}
+.controls,.panel{border-radius:var(--radius);background:var(--card);border:1px solid var(--line);min-width:0;overflow:hidden}
+.controls{padding:22px}
+.titlebar h2{font-size:21px}
+.buttons{gap:10px;flex-wrap:wrap}
+button,.go{font:600 14px/1.35 inherit;font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.go:hover{filter:brightness(1.16);text-decoration:none}
+button:disabled{opacity:.4;pointer-events:none}
+button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.quiet{padding:4px;color:var(--accent);background:transparent;font-size:13px}
+.quiet:hover{text-decoration:underline}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:19px 0 22px;gap:16px 12px}
+label{min-width:0;font-size:13px;font-weight:610;line-height:1.4;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;font-weight:440;padding:10px 11px;border-radius:min(9px,var(--radius));border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:var(--paper);color:var(--ink);width:100%;min-width:0;min-height:44px;accent-color:var(--accent)}
+textarea{font:13px/1.55 ui-monospace,Menlo,monospace;resize:vertical;white-space:pre}
+input[type=file]{border:1px dashed var(--accent);padding:10px;font-size:13px}
+input::file-selector-button{border:0;background:var(--accent);padding:7px 10px;border-radius:5px;color:var(--on);margin-right:12px;cursor:pointer}
+.span{grid-column:1/-1}.check{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
+input[type=checkbox]{width:18px;min-height:18px;margin:0}
+#save,.go{background:var(--accent);color:var(--on)}
+#save{flex:1}
+#print{background:transparent;border-color:var(--line);color:var(--ink)}
+.private{font-size:12px;opacity:.75;display:flex;align-items:center;gap:7px;margin-top:17px}
+.private svg{width:15px;height:15px}
+.panel{padding:22px}
+#notice{padding:42px 25px;background:var(--paper);font-weight:600;color:var(--accent);border-radius:var(--radius)}
+.stats{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.stats>div{flex:1;min-width:100px}
+.stats small{font-size:12px;opacity:.8;display:block;font-weight:550}
+.stats strong{font-size:clamp(20px,2vw,26px);font-weight:660;line-height:1.28;display:block;letter-spacing:-.045em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.art{padding:20px;border-radius:calc(var(--radius)*.6);background:var(--mat);position:relative}
+.art>svg,.art>.zoom>svg{display:block;width:100%;height:auto;max-height:480px;margin:auto}
+.art>svg{overflow:visible}
+.tip{font-size:14px;opacity:.85;margin:16px 0 0}
+.scroll,.zoom{overflow:auto}
+.scroll{max-height:340px;margin:16px 0 0}
+table{width:100%;font-size:13px;border-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.35;overflow-wrap:anywhere}
+th{background:var(--paper);position:sticky;top:0}
+.art .scroll{margin:0}
+.art .scroll table{background:var(--card)}
+.guide{margin:44px 0 50px;border-top:1px solid var(--line);padding-top:32px;display:grid;grid-template-columns:1fr 1.25fr;gap:50px}
+.guide p,.article p{margin:12px 0 16px;max-width:70ch}
+details{padding:17px 0;border-bottom:1px solid var(--line)}details:first-of-type{padding-top:0}
+summary{cursor:pointer;font-weight:640}
+details p{font-size:15px}
+.footer{border-top:1px solid var(--line);padding:23px 0 36px;flex-wrap:wrap}
+.legal{font-size:13px;gap:10px}
+.article{max-width:790px;margin:48px auto 70px}
+.article h1{font-size:clamp(34px,4.8vw,54px)}
+.article h2{margin:32px 0 15px}
+.article .go{margin-top:12px}
+.article aside{border-left:4px solid var(--accent);background:var(--card);padding:20px 24px;margin:23px 0 30px}
+.quilt-plan,.yarn-swap,.cover-spine,.book-fold,.stitch-grid{--family:Georgia,'Times New Roman',serif}
+:is(.quilt-plan,.yarn-swap,.cover-spine,.book-fold,.stitch-grid) :is(h1,h2,.logo,.stats strong){font-family:var(--family);font-weight:500}
+.quilt-plan nav{border-bottom:1px dashed var(--accent)}
+.quilt-plan .panel{outline:1px dashed var(--line);outline-offset:-8px}
+.box-dieline .art{background-image:radial-gradient(#6a8aad36 1px,transparent 1px);background-size:15px 15px}
+.box-dieline .stats strong,.raw-picks .stats strong{font-family:ui-monospace,monospace}
+.cover-spine nav,.book-fold nav{border-bottom:3px double var(--ink)}
+.cover-spine .panel,.book-fold .panel{border-color:transparent;background:transparent;padding:10px 0 0 10px}
+.label-sheet .art svg,.gpx-poster .art svg{filter:drop-shadow(0 5px 10px #07142219)}
+.label-sheet [data-slot]{cursor:pointer}
+.label-sheet [data-slot]:hover rect{stroke:#7126b4;stroke-width:1}
+.yarn-swap h1{font-style:italic}
+.gpx-poster h1,.raw-picks h1{font-weight:760;letter-spacing:-.058em}
+.gpx-poster .art{padding:26px;background:linear-gradient(125deg,#435544,#232f29)}
+.gpx-poster .art>svg{max-height:590px}
+.raw-picks{color-scheme:dark}
+.stitch-grid .art{padding:12px}.stitch-grid .zoom>svg{max-height:none}
+@media(min-width:930px){.yarn-swap .lab,.book-fold .lab{grid-template-columns:minmax(0,1fr) 365px}.yarn-swap .controls,.book-fold .controls{grid-column:2;grid-row:1}.yarn-swap .panel,.book-fold .panel{grid-column:1;grid-row:1}.gpx-poster .intro,.label-sheet .intro{display:grid;grid-template-columns:1.3fr 1fr;gap:0 32px;align-items:center}.gpx-poster .intro p,.label-sheet .intro p{grid-row:2;grid-column:2}}
+@media(max-width:920px){.lab{grid-template-columns:310px minmax(0,1fr);gap:14px}.panel,.controls{padding:16px}.art{padding:12px}.stats{gap:8px}.stats>div{min-width:78px}.stats strong{font-size:19px}.buttons{gap:7px}.buttons button{padding:11px 10px}}
+@media(max-width:740px){.wrap{width:92%}.lab,.guide{display:flex;flex-direction:column;gap:18px}.guide{margin:32px 0}.panel,.controls{width:100%}.titlebar h2{font-size:21px}.intro{padding:25px 0 20px}.intro p{font-size:15px}nav{min-height:64px}.logo{font-size:21px}.logo svg{width:30px;height:30px}.art{padding:8px}.stats small{font-size:11px}.stats{row-gap:12px}form{gap:12px}.footer{gap:10px}.article{margin:32px auto}.legal{flex-wrap:wrap}.scroll{max-height:390px}.titlebar{gap:7px}table{font-size:12px}td,th{padding:8px}.stats strong{font-weight:600}.cover-spine .panel,.book-fold .panel{padding:12px 0}}
+@media(max-width:380px){.logo{font-size:18px}.titlebar h2{font-size:18px}.buttons button{font-size:13px}.buttons{gap:4px}input{padding:9px 6px}label{font-size:12px}}
+@media print{
+body{margin:0!important;background:white!important;color:#202021!important;--line:#bbb;--card:white;--paper:white;--ink:#202021;--mat:white;color-scheme:light}
+body>*{display:none!important}
+body>#printBody{display:block!important}
+#printBody .art{background:none;padding:0}
+#printBody .scroll,#printBody .zoom{max-height:none;overflow:visible}
+#printBody .art>svg{max-height:125mm}
+#printBody th{position:static}tr{break-inside:avoid}thead{display:table-header-group}
+#printBody .page{display:block;break-after:page;margin:0;overflow:hidden}
+#printBody .page:last-child{break-after:auto}
+.page svg,.vector{display:block}
+.vector{width:100%;max-height:240mm}
+.articleBody>main{display:block!important}.articleBody .go{display:none!important}
+#printBody *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style><style id="paper"></style><meta name="referrer" content="no-referrer"></head><body class="label-sheet"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2448a5"/><g stroke="#ffffff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h26v21H7zM8 12l12 9 12-9M11 26h9"/></g></svg>Postleaf</a><a href="./guide.html">Field guide ↗</a></nav><div class="intro"><div class="eyebrow">Mail room / Batch printing</div><h1>Mailing label sheet maker</h1><p>Import a list of addresses, skip stickers you already used and print the rest. Choose a US Letter 30-up or European A4 21-up sheet.</p></div>
+<div class="lab"><section class="controls"><div class="titlebar"><h2>Sheet setup</h2><div class="buttons"><button class="quiet" id="sample">Example</button><button class="quiet" id="reset">Reset</button></div></div>
+<form id="inputs" novalidate></form><noscript>This tool needs JavaScript to generate your file on this device.</noscript>
+<div class="buttons"><button id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save sheet SVG</button><button id="print" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1"/></svg>Print</button></div>
+<div class="private"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9V6a4 4 0 0 1 8 0v3M4 9h12v8H4z"/></svg>Processed here, on your device.</div></section>
+<section class="panel" aria-label="Live result"><div role="alert" id="notice" hidden></div><div id="result" aria-live="polite"></div></section></div>
+<section class="guide"><div><h2>How to print on a partly used label sheet</h2><p>Count used positions from the top left, across each row. Slot four is the first label of the second row on both supported sheets.</p><a href="./guide.html">Read the field guide →</a></div><div><details><summary>How do I skip labels 1, 2, 3 and 5?</summary><p>Enter 1-3, 5 or select those slots on the first sheet. The first recipient starts at position 4. With two copies, the second label moves to position 6. Further sheets start at position 1.</p></details><details><summary>Can I save all sheets as one file?</summary><p>Use Print and select Save as PDF to combine every sheet. Download saves the current sheet as an SVG. Neither output includes the preview outlines.</p></details><details><summary>Can partially used sheets go through my printer?</summary><p>Check the printer and stock instructions first. Some manufacturers prohibit a second pass. Use fresh stock if the backing is damaged, labels lift or the printer does not allow refeeding.</p></details></div></section>
+<footer class="footer"><a href="./">Postleaf</a><div class="legal">References <a href="https://www.avery.com/products/labels/5160" target="_blank" rel="noopener noreferrer">US 5160 stock</a> · <a href="https://www.avery.co.uk/product/address-labels-l7160-100" target="_blank" rel="noopener noreferrer">L7160 stock</a> · <a href="https://www.avery.com/help/article/margin-settings-word-template" target="_blank" rel="noopener noreferrer">Template measurements</a></div><a href="../">All tools</a></footer></main><div id="printBody"></div><script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const escapeXML=str=>String(str).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/[<>&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const x=escapeXML, f=(n,d=2)=>String(Number(n.toFixed(d)));
+const requireThat=(ok,message)=>{if(!ok)throw Error(message)};
+const num=(id,label,value,min,max,step='any')=>[id,label,'number',value,{min,max,step}];
+const opt=(id,label,options,value=Object.keys(options)[0])=>[id,label,'select',value,options];
+const str=(id,label,value='',max=65)=>[id,label,'text',value,max];
+const area=(id,label,value,rows=4)=>[id,label,'textarea',value,rows];
+const file=(id,label,accept,multiple=false)=>[id,label,'file','',{accept,multiple}];
+const svg=(w,h,body,unit='',vw=w,vh=h)=>'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+x(product)+'" width="'+w+unit+'" height="'+h+unit+'" viewBox="0 0 '+vw+' '+vh+'" font-family="Arial, sans-serif">'+body+'</svg>';
+const txt=(a,b,s,t,color='#253034',anchor='middle',more='')=>'<text x="'+a+'" y="'+b+'" font-size="'+s+'" fill="'+color+'" text-anchor="'+anchor+'" '+more+'>'+x(t)+'</text>';
+const rect=(a,b,w,h,color,more='')=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+h+'" fill="'+color+'" '+more+'/>';
+const line=(a,b,c,d,color='#555',width=.25,more='')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" fill="none" stroke-width="'+width+'" '+more+'/>';
+const circle=(a,b,r,color)=>'<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+color+'"/>';
+const csv=rows=>'\uFEFF'+rows.map(row=>row.map(c=>{let s=String(c??'');if(typeof c==='string'&&/^(?:\s*[=+@-]|[\t\r\n])/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')+'\r\n';
+const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(v=>'<th>'+x(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+x(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const stats=items=>'<div class="stats">'+items.map(([title,value])=>'<div><small>'+x(title)+'</small><strong>'+x(value)+'</strong></div>').join('')+'</div>';
+const sw=(id,label,checked=false)=>[id,label,'checkbox',checked];
+let imported=null;
+const repeated=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+
+const product='label-sheet',ext='svg';
+const fields=[opt('paper','Label stock',{US:'Letter · 30 (5160 layout)',EU:'A4 · 21 (L7160 layout)'}),file('importer','Import addresses or names','.csv,.tsv,.txt,text/csv,text/plain'),area('data','One record per row · each column prints on a new line','',4),sw('header','Skip the first row as headings'),str('skip','Used slots on first sheet · e.g. 1-3, 8','',160),num('copies','Copies per row',1,1,100,1),num('points','Font size (pt)',11,7,18),num('offsetX','Shift right (mm)',0,-3,3),num('offsetY','Shift down (mm)',0,-3,3),opt('align','Text position',{left:'Left aligned',center:'Centered'})];
+const demo={skip:'1-3, 5',data:'"Alex Rivera","18 Juniper Walk","Portland OR 97205"\n"Harper Finch","64 Elm Street","Salem OR 97301"\n"Mika Chung","207 Cypress Lane","Tacoma WA 98402"\n"Robin Fields","22 Alder Place","Bend OR 97701"\n"Jamie Taylor","12 Grove Lane","Austin TX 78701"\n"Riley Park","91 Clover Walk","Denver CO 80202"',copies:2};
+let current=0;
+function prepare(){current=0}
+async function readFiles(id,files){
+ const a=files[0];requireThat(a.size<=500000,'Please use a CSV, TSV or text file up to 500 kB.');
+ const text=await a.text(); requireThat(!/[\u0000\ufffd]/.test(text),'Save the file as UTF-8 text and try again.');
+ return ()=>{inputs.data.value=text;current=0};
+}
+function addresses(s){
+ requireThat(s.length<500001,'Please keep this list under 500 kB.');
+ s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ const head=s.split('\n')[0].replace(/"(?:[^"]|"")*"/g,'');
+ const separator=head.includes('\t')?'\t':head.includes(';')?';':',';
+ let rows=[],row=[],val='',inQuotes=false,closed=false;
+ for(let j=0;j<=s.length;j++){
+  const c=j===s.length?'\n':s[j];
+  if(inQuotes){
+   if(c==='"'){if(s[j+1]==='"'){val+='"';j++}else{inQuotes=false;closed=true}}
+   else val+=c;
+  }else if(c===separator||c==='\n'){
+   row.push(...val.split('\n').map(a=>a.trim()).filter(Boolean));val='';closed=false;
+   if(c==='\n'){if(row.length)rows.push(row);row=[]}
+  }else if(c==='"'){
+   requireThat(!val.trim()&&!closed,'A quote is misplaced. Put double quotes around fields that contain commas.');
+   val='';inQuotes=true;
+  }else if(closed)requireThat(/\s/.test(c),'A closing quote must be followed by a separator or a new row.');
+  else val+=c;
+ }
+ requireThat(!inQuotes,'An opening quote in your list has no closing quote.');
+ return rows;
+}
+function skipSet(s,capacity){
+ const skip=new Set();
+ for(const piece of s.split(',').map(v=>v.trim()).filter(Boolean)){
+  const m=piece.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+  requireThat(m,'Separate used slots with commas. Example: 1-3, 8, 13.');
+  const a=+m[1],b=+(m[2]||m[1]);
+  requireThat(a>=1&&b<=capacity&&a<=b,'Used slots must be in ascending ranges between 1 and '+capacity+'.');
+  for(let i=a;i<=b;i++)skip.add(i);
+ }
+ return skip;
+}
+function attach(){
+ result.addEventListener('click',e=>{
+ const el=e.target.closest('[data-slot],[data-move]');if(!el)return;
+ if(el.hasAttribute('data-move')){current+=Number(el.dataset.move);update();return}
+ const used=skipSet(inputs.skip.value,inputs.paper.value==='US'?30:21),slot=Number(el.dataset.slot);
+ if(used.has(slot))used.delete(slot);else used.add(slot);
+ inputs.skip.value=[...used].sort((a,b)=>a-b).join(', ');update();
+ });
+ result.addEventListener('keydown',e=>{const a=e.target.closest('[data-slot]');if(a&&['Enter',' '].includes(e.key)){e.preventDefault();a.dispatchEvent(new MouseEvent('click',{bubbles:true}));result.querySelector('[data-slot="'+a.dataset.slot+'"]')?.focus()}});
+ form.addEventListener('input',e=>{if(e.target.id==='paper'){inputs.skip.value='';current=0;update()}})
+}
+function make(v){
+ const [W,H,w,h,x0,y0,pitch,count]=v.paper==='US'?[215.9,279.4,66.675,25.4,4.7625,12.7,69.85,30]:[210,297,63.5,38.1,7.2,15.15,66.04,21];
+ const items=addresses(v.data).slice(v.header?1:0),used=skipSet(v.skip,count);
+ requireThat(items.length,'Paste your first address or import a CSV. Each column becomes a line. Example shows the format.');
+ const quantity=items.length*v.copies;requireThat(quantity<=500,'Use up to 500 labels including repeated copies per run.');
+ const total=Math.ceil((quantity+used.size)/count);
+ current=Math.min(total-1,Math.max(0,current));
+ const pages=[];
+ let filled=0,view='';
+ const measure=document.createElement('canvas').getContext('2d');
+ if(measure)measure.font='100px Arial';
+ for(let p=0;p<total;p++){
+  let clean='',sample=rect(0,0,W,H,'white');
+  for(let j=0;j<count;j++){
+   const left=x0+pitch*(j%3)+v.offsetX,top=y0+h*Math.floor(j/3)+v.offsetY;
+   const skipped=p===0&&used.has(j+1);
+   const item=skipped?null:items[Math.floor(filled/v.copies)];
+   let body='';
+   if(item){
+    const wid=Math.max(...item.map(s=>measure?measure.measureText(s).width/100:Array.from(s).length*.64));
+    const font=Math.min(v.points*25.4/72,(w-6)/Math.max(1,wid),(h-5)/(item.length*1.22));
+    requireThat(font>=6*25.4/72,'Row '+(Math.floor(filled/v.copies)+1)+' needs more room. Shorten long fields or spread them over fewer lines.');
+    item.forEach((s,i)=>body+=txt(left+(v.align==='left'?3:w/2),top+h/2+(i-(item.length-1)/2)*font*1.22+font*.34,font,s,'#171a22',v.align==='left'?'start':'middle'));
+    clean+=body;filled++;
+   }
+   if(p===current){
+    sample+='<g '+(!p?'data-slot="'+(j+1)+'" role="button" tabindex="0" aria-label="Toggle slot '+(j+1)+'" aria-pressed="'+skipped+'"':'')+'>'+rect(left+.2,top+.2,w-.4,h-.4,skipped?'#e6dfef':'#fff','stroke="#c6cad4" stroke-width=".22" rx="1"')+body+txt(left+w-1,top+3,2.1,j+1,'#7a7489','end')+(skipped?txt(left+w/2,top+h/2+1,3,'USED','#76618c'):'')+'</g>';
+   }
+  }
+  pages.push(svg(W,H,clean,'mm'));if(p===current)view=svg(W,H,sample,'mm');
+ }
+ return {stats:[['Printing',quantity+' labels'],['Used slots',used.size],['Viewing',(current+1)+' / '+total]],preview:view,more:total>1?'<div class="buttons"><button data-move="-1" '+(!current?'disabled':'')+'>Previous sheet</button><button data-move="1" '+(current===total-1?'disabled':'')+'>Next sheet</button></div>':'',
+ note:'Click a slot on sheet 1 to skip it. The SVG saves only the current sheet. Print all sheets at 100%, zero margins, without headers. Guides stay off the printout. Long lines shrink to fit.',
+ data:pages[current],suffix:'-'+(current+1),print:pages.map(s=>'<div class="page">'+s+'</div>').join(''),paper:W+'mm '+H+'mm'};
+}
+const form=$('inputs'), result=$('result'), alerts=$('notice'), save=$('save'), print=$('print');
+let output,sequence=0;
+const inputs={};
+for(const [id,label,type,val,settings] of fields){
+  const block=document.createElement('label');
+  const input=document.createElement(['select','textarea'].includes(type)?type:'input');
+  if(input.tagName==='INPUT')input.type=type;
+  input.id=id;inputs[id]=input;
+  if(type==='select')for(const [v,name] of Object.entries(settings)){let o=document.createElement('option');o.value=v;o.textContent=name;input.append(o)}
+  if(type==='number'||type==='file')Object.assign(input,settings);
+  if(type==='text') input.maxLength=settings;
+  if(type==='textarea'){input.rows=settings;input.spellcheck=false}
+  if(type==='checkbox'){block.className='span check';block.append(input,label)}
+  else{if(type!=='number')block.className='span';block.append(label,input)}
+  form.append(block);
+}
+const values=()=>Object.fromEntries(fields.map(([id,label,type,,s])=>{
+  let e=inputs[id],v=e.value;
+  if(type==='number'){
+    requireThat(v.trim()!==''&&Number.isFinite(+v)&&+v>=s.min&&+v<=s.max&&(s.step!==1||Number.isInteger(+v)),label+' must be '+(s.step===1?'a whole number ':'')+'between '+s.min+' and '+s.max+'.');
+    v=Number(v);
+  }else if(type==='checkbox')v=e.checked;
+  return [id,v];
+}));
+function block(msg){output=null;result.innerHTML='';alerts.hidden=false;alerts.textContent=msg;print.disabled=save.disabled=true;$('printBody').innerHTML='';$('paper').textContent=''}
+function update(){
+ try{
+  const out=make(values());
+  result.innerHTML=stats(out.stats)+'<div class="art">'+out.preview+'</div><p class="tip">'+x(out.note)+'</p>'+(out.more||'');
+  $('printBody').innerHTML=out.print||result.innerHTML;
+  $('paper').textContent=out.paper?'@page{size:'+out.paper+';margin:0}':'';
+  alerts.hidden=true;alerts.textContent='';save.disabled=print.disabled=false;output=out;
+ }catch(err){block(err.message)}
+}
+function fill(example){
+  sequence++;imported=null;
+  for(const [id,,type,v] of fields){
+   const item=inputs[id],value=example&&Object.hasOwn(demo,id)?demo[id]:v;
+   if(type==='checkbox')item.checked=value;
+   else item.value=type==='file'?'':value;
+  }
+  if(typeof prepare==='function')prepare(example);
+  update();
+}
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('input',e=>{if(e.target.type!=='file')update()});
+form.addEventListener('change',async e=>{
+ const field=e.target;
+ if(field.type!=='file'||!field.files.length)return;
+ const ticket=++sequence;
+ block('Reading your selection on this device…');
+ try{
+  const apply=await readFiles(field.id,Array.from(field.files));
+  if(ticket!==sequence)return;
+  apply();update();
+ }catch(err){if(ticket===sequence)block(err.message)}
+ field.value='';
+});
+$('reset').onclick=()=>fill(false);$('sample').onclick=()=>fill(true);
+save.onclick=()=>{
+ if(!output)return;
+ const mime=ext==='svg'?'image/svg+xml;charset=utf-8':'text/csv;charset=utf-8';
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([output.data],{type:mime}));
+ a.href=url;a.download=product+(output.suffix||'')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+print.onclick=()=>{if(output)window.print()};
+if(typeof attach==='function')attach();
+fill(true);
+
+})();</script></body></html>

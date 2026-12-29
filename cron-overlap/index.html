@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron Overlap Checker with Job Duration in UTC | Run Window</title><meta name="description" content="Compare five-field cron schedules and their durations. See exactly which jobs overlap, including a job overlapping itself. Download run and conflict CSVs."><meta name="theme-color" content="#eff5ff">
+<link rel="canonical" href="https://aleksandrg11.github.io/one-minute-desk/cron-overlap/"><link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="Cron Overlap Checker with Job Duration in UTC | Run Window"><meta property="og:description" content="Compare five-field cron schedules and their durations. See exactly which jobs overlap, including a job overlapping itself. Download run and conflict CSVs."><meta property="og:url" content="https://aleksandrg11.github.io/one-minute-desk/cron-overlap/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Run Window", "description": "Compare five-field cron schedules and their durations. See exactly which jobs overlap, including a job overlapping itself. Download run and conflict CSVs.", "url": "https://aleksandrg11.github.io/one-minute-desk/cron-overlap/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "mainEntity": {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if both day fields are restricted?", "acceptedAnswer": {"@type": "Answer", "text": "With two restricted numeric day fields, a date matching either field qualifies. With a leading wildcard in one day field, both day tests must pass."}}, {"@type": "Question", "name": "Does it run my commands?", "acceptedAnswer": {"@type": "Answer", "text": "No. Enter schedules only. All dates use UTC. Queueing, daylight saving transitions and actual runtimes are outside the model."}}]}}</script><style>:root{--ink:#152a42;--accent:#1753ae;--bg:#eff5ff;--radius:9px;--face:ui-monospace,Menlo,monospace}:root{color-scheme:light;--rule:color-mix(in srgb,var(--ink) 17%,white);--muted:color-mix(in srgb,var(--ink) 75%,white);--shade:color-mix(in srgb,var(--bg),white 54%);--soft:color-mix(in srgb,var(--accent) 8%,white)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.52 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1240px,93%);margin:auto}
+header{border-bottom:1px solid var(--rule)}
+nav,footer,.line,.actions,.brand,#export,.hero{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,footer,.line,.hero{justify-content:space-between}
+nav{min-height:70px}
+a{color:var(--accent);text-underline-offset:4px}
+.brand{font-family:var(--face);font-weight:750;color:inherit;font-size:1.37rem;letter-spacing:-.04em;text-decoration:none;gap:9px}
+.brand img{width:34px;height:34px}
+.guide-link{color:inherit;font-size:.93rem;font-weight:600}
+.hero{padding:34px 0 29px;flex-wrap:nowrap}
+.art{width:clamp(160px,22vw,289px);height:auto;flex:none}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--face);letter-spacing:-.04em;text-wrap:balance;font-weight:660;line-height:1.12}
+h1{font-size:clamp(2.55rem,5.1vw,4.7rem);letter-spacing:-.058em;margin:8px 0 11px}
+h2{font-size:1.48rem}h3{font-size:1.18rem;margin-top:22px}
+.hero p{max-width:720px;color:var(--muted);font-size:1.08rem}
+.kicker,.stats span{font:700 .76rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}
+.workspace{display:grid;grid-template-columns:minmax(330px,0.84fr) minmax(0,1.42fr);gap:18px;align-items:start;min-width:0}
+.pane,.guide,.reader{padding:23px;border:1px solid var(--rule);border-radius:var(--radius);background:white;box-shadow:0 3px 8px #14263805;min-width:0}
+#preview{scroll-margin:15px;border-top:4px solid var(--accent)}
+#preview>.line{padding-bottom:17px;border-bottom:1px solid var(--rule)}
+#status{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#status:before{content:'';display:inline-block;vertical-align:.09em;width:.56em;height:.56em;border-radius:50%;margin-right:7px;background:currentColor}
+form .line button{padding:5px 9px;font-size:.81rem;min-height:32px}
+button,input,textarea,select,.download,.cta{font:inherit;color:inherit;max-width:100%}
+button,.download,.cta{background:white;border:1px solid var(--rule);border-radius:min(10px,var(--radius));cursor:pointer;min-height:42px;font-size:.91rem;font-weight:630;padding:10px 14px;line-height:1.4;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+button:hover,.download:hover,.cta:hover{filter:brightness(.94)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.primary,.cta,#export a:first-child{background:var(--accent);color:white;border-color:var(--accent)}
+.primary{flex:1}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin:18px 0}
+label{font-size:.9rem;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-weight:600;min-width:0}
+input,textarea,select{background:#fbfcfd;border:1px solid color-mix(in srgb,var(--ink) 27%,white);min-width:0;width:100%;min-height:45px;padding:9px 10px;line-height:1.45;font-weight:450;font-size:1rem;border-radius:min(var(--radius),8px)}
+input[type=color]{padding:3px;cursor:pointer}input[type=file]{font-size:.87rem;background:white;cursor:pointer}
+textarea,pre{font: .88rem/1.54 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2}
+textarea{resize:vertical;min-height:78px;white-space:pre;overflow:auto}
+.wide{grid-column:1/-1}
+.upload{background:var(--soft);border:1px dashed color-mix(in srgb,var(--accent),white 42%);border-radius:min(var(--radius),10px);padding:10px 12px;color:var(--accent)}
+.hint,.msg,.guide p,footer,#desc{font-size:.92rem;color:var(--muted)}
+#error:not(:empty){background:#fff2eb;color:#8a2015;border-left:3px solid;padding:11px 15px;margin:15px 0;font-size:.94rem}
+#out{margin-top:19px;overflow-wrap:anywhere}
+#out[aria-busy]{opacity:.35;pointer-events:none}
+.stats{display:flex;gap:4px;flex-wrap:wrap;margin:13px 0 18px;border-radius:min(13px,var(--radius));overflow:hidden}
+.stats>div{padding:14px 16px;flex:1 1 120px;min-width:0;background:var(--soft)}
+.stats span{display:block;letter-spacing:.025em;font-size:.72rem}
+.stats strong,.timer strong{display:block;overflow-wrap:anywhere;font-size:1.7rem;letter-spacing:-.04em;font-weight:650;line-height:1.3;margin-top:3px}
+.msg{margin:14px 0;padding:12px 15px;background:var(--shade);border-left:3px solid var(--accent);white-space:pre-wrap}
+pre{padding:14px;background:var(--ink);color:white;overflow:auto;max-height:360px;overflow-wrap:normal;border-radius:min(9px,var(--radius));margin:14px 0}
+.scroll{overflow:auto;max-height:480px;margin:10px 0 15px;min-width:0;max-width:100%}
+.scroll table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4;text-align:left}
+.scroll th,.scroll td{padding:11px 10px;border-bottom:1px solid var(--rule);max-width:400px;min-width:52px;overflow-wrap:normal;word-break:normal}
+.scroll th{color:var(--muted);font-size:.8rem;font-weight:620;background:var(--shade);position:sticky;top:0;white-space:nowrap;z-index:1}
+.scroll tr:hover td{background:var(--soft)}
+.matrix th,.matrix td{padding:3px;text-align:center;border:none}
+.matrix th:first-child{left:0;position:sticky;z-index:2}
+.matrix button{font-size:.87rem;min-width:82px;padding:9px 4px;width:100%}
+.chart svg{display:block;width:auto;min-width:min(100%,480px);height:auto;max-width:none}
+.stamp{display:flex;padding:20px;border:1px solid var(--rule);height:175px;background:linear-gradient(90deg,transparent 13%,#e1ddd5 13%,#e1ddd5 13.2%,transparent 13.2%),repeating-linear-gradient(0deg,#fffffd,#fffffd 24px,#e1e6e7 25px);font:650 15px/1.3 monospace}
+.timer{background:var(--ink);color:white;padding:20px;border-radius:var(--radius)}
+.timer strong{font-size:3.5rem;margin-bottom:10px}
+.timer button{color:var(--ink)}
+#signature,.record{padding:16px;border:1px solid var(--rule);border-radius:var(--radius);overflow-wrap:anywhere;margin:14px 0}
+#signature table{max-width:100%}
+.record label{margin:12px 0}
+.record details+details{border:0}
+#export:not(:empty){padding-top:16px;margin-top:17px;border-top:1px solid var(--rule)}
+#export .download:not(:first-child){color:var(--accent)}
+.fine{font-size:.83rem;color:var(--muted);margin:13px 0 0;line-height:1.5}
+.below{display:grid;grid-template-columns:1fr 1.35fr;gap:42px;align-items:start;margin:34px 0}
+.guide{background:var(--soft);box-shadow:none}
+.guide h2,.reader h2{margin:9px 0 12px}
+.guide a{display:inline-block;margin-top:12px;font-weight:650}
+details{padding:12px 0}
+details+details{border-top:1px solid var(--rule)}
+details p{color:var(--muted);margin-top:9px}
+summary{font-weight:610;cursor:pointer}
+footer{margin-top:33px;border-top:1px solid var(--rule);padding:20px 0 32px;font-size:.86rem}
+.reader{max-width:795px;margin:34px auto;padding:clamp(21px,4vw,49px)}
+.reader h1{font-size:clamp(2rem,4.1vw,3.3rem)}
+.reader h2{margin-top:30px}
+.reader .intro{font-size:1.15rem;color:var(--muted);margin-bottom:17px}
+.reader p{line-height:1.65}
+.reader .cta{margin-top:24px}
+[data-look=dark] header,[data-look=dark] .hero{background:var(--ink);color:white}
+[data-look=dark] .hero{box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax -21px);margin-bottom:20px}
+[data-look=dark] .hero p,[data-look=dark] .hero .kicker{color:#e1e9ed}
+[data-look=paper] h1,[data-look=paper] h2{font-weight:500}
+[data-look=paper] .pane{border-top:3px double var(--ink)}
+[data-look=paper] .hero{padding:42px 0}
+[data-look=tech]{background-image:radial-gradient(#233d5211 1px,transparent 1px);background-size:17px 17px}
+[data-look=tech] header{background:white}
+[data-look=tech] h1{font-size:clamp(2.35rem,4.5vw,4rem)}
+[data-look=bright] .pane{box-shadow:0 4px 0 var(--rule)}
+@media(max-width:1040px){.pane{padding:17px}.workspace{gap:12px}.hero{gap:15px}.line{gap:7px}}
+@media(max-width:849px){.workspace,.below{grid-template-columns:minmax(0,1fr)}.below{gap:26px}.pane{padding:21px}.hero p{font-size:1rem}.art{width:148px}.hero{padding:26px 0}h1{margin-top:5px}}
+@media(max-width:600px){.art{display:none}.brand{font-size:1.12rem}.brand img{width:29px;height:29px}.guide-link{font-size:.85rem}nav{min-height:60px}h1{font-size:clamp(2.13rem,9vw,2.74rem)}h2{font-size:1.31rem}.pane{padding:15px}#fields{gap:11px 8px}.stats>div{flex-basis:83px;padding:10px}.stats strong{font-size:1.28rem}.stats span{font-size:.69rem}.scroll table{font-size:.85rem}.scroll td,.scroll th{padding:9px 6px}.actions,#export{gap:7px}textarea{font-size:1rem}input,select{padding:8px}.hero{padding:23px 0}.reader{margin-top:22px}#signature{padding:7px}footer{display:block}footer .actions{margin-top:12px}}
+@media(max-width:345px){#fields{grid-template-columns:minmax(0,1fr)}.brand{font-size:1rem}}
+@media print{@page{margin:14mm}html body{background:white;color:#111}main{width:100%}header,.hero,form,.below,footer,#preview>.line,#export,.fine,.timer,button,.cta,.art{display:none!important}.workspace{display:block}.pane,.reader{border:none!important;box-shadow:none!important;padding:0;margin:auto;max-width:none}.scroll{overflow:visible;max-height:none}.scroll table{font-size:10pt}.scroll th{position:static}tr,.record,.stats{break-inside:avoid}.matrix button{display:block!important;font-size:9pt;padding:3px;min-width:auto}.scroll td,.scroll th{padding:5px}details>p{display:block!important}}
+
+</style>
+<script src="app.js" defer></script><meta name="referrer" content="no-referrer"></head>
+<body data-look="tech"><header><nav><a class="brand" href="./index.html"><img src="icon.svg" alt="">Run Window</a><a class="guide-link" href="guide.html">Field guide ↗</a></nav></header><main><section class="hero"><div><div class="kicker">Cron Overlap Checker with Job Duration in UTC</div><h1>Find overlapping jobs.</h1><p>Compare five-field cron schedules and their durations. See exactly which jobs overlap, including a job overlapping itself. Download run and conflict CSVs.</p></div><svg class="art" viewBox="0 0 280 140" aria-hidden="true"><path d="M16 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M121 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M261 13v114" stroke="#b9cce1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="19" width="139" height="24" rx="5" fill="#152a42"/><rect x="99" y="52" width="159" height="24" rx="5" fill="#afd3ff"/><rect x="48" y="85" width="133" height="24" rx="5" fill="#3671ce"/><path d="M99 6v120M155 6v120" stroke="#152a42" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
+<div class="workspace"><form class="pane" id="editor" novalidate><div class="line"><h2>Recurring jobs</h2><button type="button" id="demo">Reset example</button></div><noscript>Please enable JavaScript to run this local tool.</noscript><div id="fields"></div>
+<div class="actions"><button class="primary" type="submit">Find overlaps →</button><button id="clear" type="button">Clear</button></div><div id="error" role="alert"></div><p class="fine">No account or uploads. Data stays in this tab. Save your output before leaving.</p></form>
+<section id="preview" class="pane"><div class="line"><h2>Concurrent runs</h2><span id="status" role="status"></span></div><div id="out"></div><div id="export" class="actions"></div></section></div>
+<section class="below"><div class="guide"><div class="kicker">Field guide</div><h2>How to find cron collisions that start at different times</h2><p>Two jobs overlap if the later start comes before the earlier finish. Include the estimated duration of each job. Start times alone miss the collisions that matter most.</p><a href="guide.html">Read the worked example →</a></div><div><h2>Common questions</h2><details><summary>What if both day fields are restricted?</summary><p>With two restricted numeric day fields, a date matching either field qualifies. With a leading wildcard in one day field, both day tests must pass.</p></details><details><summary>Does it run my commands?</summary><p>No. Enter schedules only. All dates use UTC. Queueing, daylight saving transitions and actual runtimes are outside the model.</p></details></div></section></main><footer><span>Run Window · Schedule analysis</span><div class="actions"><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener noreferrer">Linux manual · crontab</a> · <a href="https://seqrun.com/" target="_blank" rel="noopener noreferrer">SeqRun · schedule examples</a></div><a href="../">All tools</a></footer></body></html>

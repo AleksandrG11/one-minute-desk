@@ -26,13 +26,28 @@ function syncSelect(){
  const pick=document.querySelector('.choose button');
  pick.lastChild.nodeValue=['uk','usrenew'].includes(v)?' Check photo':' Choose photo';
  const size=document.querySelector('.measure span');
+ if($('heroPhoto')){$('heroPhoto').closest('.portrait').classList.toggle('slim',v==='ukprint'||v==='eu');$('heroPhoto').src=new URL(v==='ukprint'||v==='eu'?'sample-print.jpg':'example.jpg',root).href;}
  if(size)size.textContent=({visa:'600 px',usprint:'2 × 2 in',ukprint:'35 × 45 mm',eu:'35 × 45 mm',uk:'Original file',usrenew:'Original file'})[v];
 }
 function feedback(msg='',success=false){
  const target=dialog.open?$('editstatus'):$('status');
  target.textContent=msg;target.hidden=!msg;target.classList.toggle('success',success);
 }
+function measuring(){
+ const top=+$('hair').value,bottom=+$('chin').value,span=bottom-top;
+ $('grid').style.setProperty('--hair',top+'%');
+ $('grid').style.setProperty('--chin',bottom+'%');
+ const ok=span>=50&&span<=(mode.value==='usprint'?68.75:69);
+ $('height').textContent=span<=0?'Place the chin line below the hair line.':(mode.value==='usprint'?(span/50).toFixed(2)+' in':Math.round(6*span)+' px')+' · '+span+'% of height · '+(ok?'Within the head-height range if aligned.':'Adjust the zoom or use a different original.');
+}
+function resetRulers(){
+ $('hair').value=12;$('chin').value=73;
+ measuring();$('height').textContent='Place the two lines at the top of the hair and bottom of the chin. Recheck after moving the photo.';
+}
+for(const h of ['hair','chin'])$(h).oninput=()=>{$('frame-guides').checked=true;$('grid').hidden=false;measuring()};
+$('measure').ontoggle=()=>{if($('measure').open){$('grid').hidden=false;$('frame-guides').checked=true}};
 function resetCrop(){
+ resetRulers();
  x=y=0;drag=null;zoom.value=1;
  draw();
 }
@@ -55,7 +70,7 @@ function hint(){
  return n+' copies · '+(small?'35 × 45 mm':'2 × 2 inches')+'. Print at 100% (Actual size), with Fit to page off.';
 }
 function setFormat(pdf){
- asPDF=pdf;
+ feedback();asPDF=pdf;
  $('jpg').setAttribute('aria-pressed',String(!pdf));$('pdf').setAttribute('aria-pressed',String(pdf));
  $('paperbox').hidden=!pdf;$('save').querySelector('span').textContent=pdf?'Download print PDF':'Download JPEG';
  $('output').textContent=hint();draw();
@@ -67,7 +82,8 @@ function describe(){
  $('edithead').textContent=check?'Check the original':fixed?'Prepare a print sheet':'Frame your photo';
  $('demo').hidden=!demo;$('official').hidden=!refs[v];$('official').href=refs[v]||'#';
  $('stats').textContent='Original · '+w+' × '+h+' px'+(inputBytes?' · '+(inputBytes/1000).toFixed(1)+' KB':'');
- $('grid').hidden=check||fixed||!$('guides').checked;
+ $('measure').hidden=check||fixed||v==='eu';$('measure').open=false;
+ $('grid').hidden=check||fixed||!$('frame-guides').checked;
  $('controls').hidden=$('lines').hidden=check||fixed;
  $('unsupported').hidden=true;photo.hidden=!check;canvas.hidden=check;
  $('savebox').hidden=check;$('tabs').hidden=v!=='visa';
@@ -110,7 +126,7 @@ async function loadFile(file){
   if(!type)return feedback('Choose a JPEG, PNG, WebP or a supported HEIC photo.');
   file=file.slice(0,file.size,type);
  }
- const url=example?new URL('example.jpg',root).href:URL.createObjectURL(file);
+ const url=example?new URL(choose.value==='ukprint'?'sample-print.jpg':'example.jpg',root).href:URL.createObjectURL(file);
  const img=new Image();
  img.src=url;
  try{await img.decode();if(img.naturalHeight*img.naturalWidth>64000000)throw Error('size')}
@@ -125,7 +141,7 @@ async function loadFile(file){
  describe();dialog.scrollTop=0;
 }
 choose.onchange=syncSelect;syncSelect();
-mode.onchange=()=>{token++;choose.value=mode.value;syncSelect();describe()};
+mode.onchange=()=>{token++;const previous=choose.value;choose.value=mode.value;syncSelect();if(demo&&[previous,mode.value].includes('ukprint'))loadFile();else describe()};
 $('close').onclick=()=>dialog.close();
 dialog.onclose=()=>{attempt++;token++;clearPhoto();fileInput.value='';feedback()};
 dialog.addEventListener('click',ev=>{if(ev.target===dialog){let r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
@@ -134,13 +150,13 @@ for(const b of document.querySelectorAll('[data-sample]'))b.onclick=()=>loadFile
 fileInput.onchange=()=>{if(fileInput.files[0])loadFile(fileInput.files[0]).catch(()=>feedback('Unable to read this image. Choose another photo.'))};
 document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
 document.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();loadFile(e.dataTransfer.files[0]).catch(()=>feedback('Unable to read this image.'))}});
-zoom.oninput=draw;$('guides').onchange=()=>{$('grid').hidden=!$('guides').checked};$('reset').onclick=resetCrop;
+zoom.oninput=()=>{draw();feedback();resetRulers()};$('frame-guides').onchange=()=>{$('grid').hidden=!$('frame-guides').checked};$('reset').onclick=resetCrop;
 canvas.onpointerdown=e=>{if(isFixed()||isCheck()||drag)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,e.pointerId]};
 canvas.onpointermove=e=>{if(!drag||e.pointerId!==drag[4])return;
- const scale=canvas.width/canvas.getBoundingClientRect().width;
+ resetRulers();feedback();const scale=canvas.width/canvas.getBoundingClientRect().width;
  x=drag[2]+(e.clientX-drag[0])*scale;y=drag[3]+(e.clientY-drag[1])*scale;draw()};
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null};
-canvas.onkeydown=e=>{if(isFixed()||isCheck())return;const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();x+=a[0]*(e.shiftKey?10:2);y+=a[1]*(e.shiftKey?10:2);draw()}};
+canvas.onkeydown=e=>{if(isFixed()||isCheck())return;const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();feedback();resetRulers();x+=a[0]*(e.shiftKey?10:2);y+=a[1]*(e.shiftKey?10:2);draw()}};
 $('jpg').onclick=()=>setFormat(false);$('pdf').onclick=()=>setFormat(true);paper.onchange=()=>setFormat(true);
 $('save').onclick=async()=>{
  if(!asset||saving||isCheck()||$('savebox').hidden)return;

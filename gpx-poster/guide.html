@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>How to make a print from a GPX track | Traverse Ink</title><meta name="description" content="A GPX track contains ordered latitude and longitude points. This editor converts them into an uncluttered vector line, with north at the top."><meta name="theme-color" content="#f2f2e9">
+<link rel="canonical" href="https://aleksandrg11.github.io/one-minute-desk/gpx-poster/guide.html"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%23245240%22%2F%3E%3Cg%20stroke%3D%22%23ffffff%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2029%2015%2012l6%208%205-11%209%2020zM21%2020l-5%209M13%2016l3%202%202-2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta property="og:title" content="How to make a print from a GPX track"><meta property="og:description" content="A GPX track contains ordered latitude and longitude points. This editor converts them into an uncluttered vector line, with north at the top."><meta property="og:type" content="article"><meta property="og:url" content="https://aleksandrg11.github.io/one-minute-desk/gpx-poster/guide.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "How to make a print from a GPX track", "url": "https://aleksandrg11.github.io/one-minute-desk/gpx-poster/guide.html", "description": "A GPX track contains ordered latitude and longitude points. This editor converts them into an uncluttered vector line, with north at the top.", "inLanguage": "en", "headline": "How to make a print from a GPX track", "author": {"@type": "Organization", "name": "Traverse Ink"}}</script><style>:root{--paper:#f2f2e9;--ink:#202f27;--card:#fdfdf8;--line:#d0d6c8;--accent:#245240;--on:#ffffff;--mat:#415346;--radius:12px}*{box-sizing:border-box}
+[hidden],#printBody{display:none!important}
+html{color-scheme:light}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{width:min(1180px,92%);margin:auto}
+nav,.logo,.titlebar,.buttons,.footer,.sectionhead,.legal{display:flex;align-items:center;gap:14px}
+nav,.titlebar,.footer,.sectionhead,.legal{justify-content:space-between}
+nav{min-height:76px;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:4px}
+nav>a,.footer>a,.logo{text-decoration:none;font-weight:660;font-size:14px}
+a:hover{text-decoration:underline}
+.logo{letter-spacing:-1px;color:var(--ink);font-size:23px;line-height:1;gap:10px}
+.logo svg{width:36px;height:36px}
+.intro{padding:38px 0 30px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.041em;text-wrap:balance}
+h1{font-size:clamp(36px,5.1vw,62px);font-weight:680;margin:9px 0 12px}
+h2{font-size:clamp(23px,3vw,32px)}h3{font-size:20px}
+.intro p{font-size:17px;max-width:79ch;opacity:.83}
+.eyebrow{font-weight:700;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;font-size:11px}
+.lab{display:grid;grid-template-columns:366px minmax(0,1fr);gap:22px;align-items:start}
+.controls,.panel{border-radius:var(--radius);background:var(--card);border:1px solid var(--line);min-width:0;overflow:hidden}
+.controls{padding:22px}
+.titlebar h2{font-size:21px}
+.buttons{gap:10px;flex-wrap:wrap}
+button,.go{font:600 14px/1.35 inherit;font:inherit;font-weight:620;font-size:14px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid transparent;border-radius:min(12px,var(--radius));padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.go:hover{filter:brightness(1.16);text-decoration:none}
+button:disabled{opacity:.4;pointer-events:none}
+button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.quiet{padding:4px;color:var(--accent);background:transparent;font-size:13px}
+.quiet:hover{text-decoration:underline}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:19px 0 22px;gap:16px 12px}
+label{min-width:0;font-size:13px;font-weight:610;line-height:1.4;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;font-weight:440;padding:10px 11px;border-radius:min(9px,var(--radius));border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:var(--paper);color:var(--ink);width:100%;min-width:0;min-height:44px;accent-color:var(--accent)}
+textarea{font:13px/1.55 ui-monospace,Menlo,monospace;resize:vertical;white-space:pre}
+input[type=file]{border:1px dashed var(--accent);padding:10px;font-size:13px}
+input::file-selector-button{border:0;background:var(--accent);padding:7px 10px;border-radius:5px;color:var(--on);margin-right:12px;cursor:pointer}
+.span{grid-column:1/-1}.check{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
+input[type=checkbox]{width:18px;min-height:18px;margin:0}
+#save,.go{background:var(--accent);color:var(--on)}
+#save{flex:1}
+#print{background:transparent;border-color:var(--line);color:var(--ink)}
+.private{font-size:12px;opacity:.75;display:flex;align-items:center;gap:7px;margin-top:17px}
+.private svg{width:15px;height:15px}
+.panel{padding:22px}
+#notice{padding:42px 25px;background:var(--paper);font-weight:600;color:var(--accent);border-radius:var(--radius)}
+.stats{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.stats>div{flex:1;min-width:100px}
+.stats small{font-size:12px;opacity:.8;display:block;font-weight:550}
+.stats strong{font-size:clamp(20px,2vw,26px);font-weight:660;line-height:1.28;display:block;letter-spacing:-.045em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.art{padding:20px;border-radius:calc(var(--radius)*.6);background:var(--mat);position:relative}
+.art>svg,.art>.zoom>svg{display:block;width:100%;height:auto;max-height:480px;margin:auto}
+.art>svg{overflow:visible}
+.tip{font-size:14px;opacity:.85;margin:16px 0 0}
+.scroll,.zoom{overflow:auto}
+.scroll{max-height:340px;margin:16px 0 0}
+table{width:100%;font-size:13px;border-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.35;overflow-wrap:anywhere}
+th{background:var(--paper);position:sticky;top:0}
+.art .scroll{margin:0}
+.art .scroll table{background:var(--card)}
+.guide{margin:44px 0 50px;border-top:1px solid var(--line);padding-top:32px;display:grid;grid-template-columns:1fr 1.25fr;gap:50px}
+.guide p,.article p{margin:12px 0 16px;max-width:70ch}
+details{padding:17px 0;border-bottom:1px solid var(--line)}details:first-of-type{padding-top:0}
+summary{cursor:pointer;font-weight:640}
+details p{font-size:15px}
+.footer{border-top:1px solid var(--line);padding:23px 0 36px;flex-wrap:wrap}
+.legal{font-size:13px;gap:10px}
+.article{max-width:790px;margin:48px auto 70px}
+.article h1{font-size:clamp(34px,4.8vw,54px)}
+.article h2{margin:32px 0 15px}
+.article .go{margin-top:12px}
+.article aside{border-left:4px solid var(--accent);background:var(--card);padding:20px 24px;margin:23px 0 30px}
+.quilt-plan,.yarn-swap,.cover-spine,.book-fold,.stitch-grid{--family:Georgia,'Times New Roman',serif}
+:is(.quilt-plan,.yarn-swap,.cover-spine,.book-fold,.stitch-grid) :is(h1,h2,.logo,.stats strong){font-family:var(--family);font-weight:500}
+.quilt-plan nav{border-bottom:1px dashed var(--accent)}
+.quilt-plan .panel{outline:1px dashed var(--line);outline-offset:-8px}
+.box-dieline .art{background-image:radial-gradient(#6a8aad36 1px,transparent 1px);background-size:15px 15px}
+.box-dieline .stats strong,.raw-picks .stats strong{font-family:ui-monospace,monospace}
+.cover-spine nav,.book-fold nav{border-bottom:3px double var(--ink)}
+.cover-spine .panel,.book-fold .panel{border-color:transparent;background:transparent;padding:10px 0 0 10px}
+.label-sheet .art svg,.gpx-poster .art svg{filter:drop-shadow(0 5px 10px #07142219)}
+.label-sheet [data-slot]{cursor:pointer}
+.label-sheet [data-slot]:hover rect{stroke:#7126b4;stroke-width:1}
+.yarn-swap h1{font-style:italic}
+.gpx-poster h1,.raw-picks h1{font-weight:760;letter-spacing:-.058em}
+.gpx-poster .art{padding:26px;background:linear-gradient(125deg,#435544,#232f29)}
+.gpx-poster .art>svg{max-height:590px}
+.raw-picks{color-scheme:dark}
+.stitch-grid .art{padding:12px}.stitch-grid .zoom>svg{max-height:none}
+@media(min-width:930px){.yarn-swap .lab,.book-fold .lab{grid-template-columns:minmax(0,1fr) 365px}.yarn-swap .controls,.book-fold .controls{grid-column:2;grid-row:1}.yarn-swap .panel,.book-fold .panel{grid-column:1;grid-row:1}.gpx-poster .intro,.label-sheet .intro{display:grid;grid-template-columns:1.3fr 1fr;gap:0 32px;align-items:center}.gpx-poster .intro p,.label-sheet .intro p{grid-row:2;grid-column:2}}
+@media(max-width:920px){.lab{grid-template-columns:310px minmax(0,1fr);gap:14px}.panel,.controls{padding:16px}.art{padding:12px}.stats{gap:8px}.stats>div{min-width:78px}.stats strong{font-size:19px}.buttons{gap:7px}.buttons button{padding:11px 10px}}
+@media(max-width:740px){.wrap{width:92%}.lab,.guide{display:flex;flex-direction:column;gap:18px}.guide{margin:32px 0}.panel,.controls{width:100%}.titlebar h2{font-size:21px}.intro{padding:25px 0 20px}.intro p{font-size:15px}nav{min-height:64px}.logo{font-size:21px}.logo svg{width:30px;height:30px}.art{padding:8px}.stats small{font-size:11px}.stats{row-gap:12px}form{gap:12px}.footer{gap:10px}.article{margin:32px auto}.legal{flex-wrap:wrap}.scroll{max-height:390px}.titlebar{gap:7px}table{font-size:12px}td,th{padding:8px}.stats strong{font-weight:600}.cover-spine .panel,.book-fold .panel{padding:12px 0}}
+@media(max-width:380px){.logo{font-size:18px}.titlebar h2{font-size:18px}.buttons button{font-size:13px}.buttons{gap:4px}input{padding:9px 6px}label{font-size:12px}}
+@media print{
+body{margin:0!important;background:white!important;color:#202021!important;--line:#bbb;--card:white;--paper:white;--ink:#202021;--mat:white;color-scheme:light}
+body>*{display:none!important}
+body>#printBody{display:block!important}
+#printBody .art{background:none;padding:0}
+#printBody .scroll,#printBody .zoom{max-height:none;overflow:visible}
+#printBody .art>svg{max-height:125mm}
+#printBody th{position:static}tr{break-inside:avoid}thead{display:table-header-group}
+#printBody .page{display:block;break-after:page;margin:0;overflow:hidden}
+#printBody .page:last-child{break-after:auto}
+.page svg,.vector{display:block}
+.vector{width:100%;max-height:240mm}
+.articleBody>main{display:block!important}.articleBody .go{display:none!important}
+#printBody *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style><style id="paper"></style><meta name="referrer" content="no-referrer"></head><body class="gpx-poster articleBody"><main class="wrap"><nav><a href="./" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#245240"/><g stroke="#ffffff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 29 15 12l6 8 5-11 9 20zM21 20l-5 9M13 16l3 2 2-2"/></g></svg>Traverse Ink</a><a href="./">Open tool →</a></nav><article class="article"><div class="eyebrow">Routes / Print studio / Field guide</div>
+<h1>How to make a print from a GPX track</h1><p>A GPX track contains ordered latitude and longitude points. This editor converts them into an uncluttered vector line, with north at the top.</p><aside><b>Worked example</b><p>For a 3 km track and a separate 2 km segment, the displayed distance is 5 km. The missing stretch between the two is excluded. The example on the tool is a fictional continuous loop.</p><a href="./">Try the example in Traverse Ink →</a></aside>
+<h2>Choose the right export</h2><p>Export a GPX file from the recording app. This tool uses track segments first, then routes if there are no track segments. An unordered list of waypoints has no defined path. If a recording has gaps, each segment gets a separate line.</p><h2>Understand the distance</h2><p>The distance adds spherical great-circle distances between neighboring recorded points within each segment. It ignores elevation and pauses. GPS drift and recording frequency can make this differ from your watch. The drawing uses a local latitude correction and is intended for regional routes.</p><h2>Choose your print</h2><p>Pick the size that matches the frame. An SVG scales cleanly in a vector editor. For a paper proof use the same paper size, enable background graphics and disable headers. If the printer cannot print borderless, use a larger sheet or allow a white margin.</p><h2>Before you finish</h2><p>A distinctive route can reveal its location even without a map. Trim sensitive starts and finishes in your recording app before loading a track you intend to share.</p><a class="go" href="./">Open Traverse Ink →</a></article><footer class="footer"><a href="./">Traverse Ink</a><div class="legal">References <a href="https://topografix.com/GPX/1/1/" target="_blank" rel="noopener noreferrer">GPX 1.1 schema</a> · <a href="https://route-posters.com/gpx-to-poster/" target="_blank" rel="noopener noreferrer">Route poster examples</a></div><a href="../">All tools</a></footer></main></body></html>
