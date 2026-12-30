@@ -95,7 +95,7 @@ function chooseTool(v){
  document.querySelector('h1').textContent=title;document.title=tool==='merge'?normalTitle:title+' | Leafbind'
  document.querySelector('.pitch p').textContent=description
  document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.dataset.tool===tool);if(a.dataset.tool===tool)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
- $('lang').href=(de?'index.html':'de.html')+'?tool='+tool
+ $('lang').href=(de?'tool.html':'tool-de.html')+'?tool='+tool
  $('mode').textContent=title;$('plus').closest('label').hidden=tool==='split'
  $('each').hidden=tool!=='split';$('turn').hidden=tool!=='rotate';$('reverse').hidden=tool!=='reorder'
  $('options').hidden=tool==='merge'
@@ -217,7 +217,7 @@ $('applyPlan').onclick=()=>{
  if(target.some(p=>!p.file))return
  remember();pages=target
  const key=plan.tool
- try{history.replaceState(null,'',(de?'de.html':'index.html')+'?tool='+key)}catch{}
+ try{history.replaceState(null,'',(de?'tool-de.html':'tool.html')+'?tool='+key)}catch{}
  chooseTool(key);$('plus').checked=plan.index;$('ranges').value=plan.range;$('recipeName').value=plan.name;inspect()
  say(t('Recipe applied. Review the result before downloading.','Vorlage angewendet. Prüfe das Ergebnis vor dem Download.'))
  $('editor').scrollIntoView({block:'start'})
