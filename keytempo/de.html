@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="en" href="https://aleksandrg11.github.io/one-minute-desk/keytempo/"><link rel="alternate" hreflang="de" href="https://aleksandrg11.github.io/one-minute-desk/keytempo/de.html"><link rel="canonical" href="https://aleksandrg11.github.io/one-minute-desk/keytempo/de.html"><meta property="og:url" content="https://aleksandrg11.github.io/one-minute-desk/keytempo/de.html"><meta property="og:image" content="https://aleksandrg11.github.io/one-minute-desk/keytempo/preview.jpg"><meta property="og:title" content="Kostenloser Tipptest · 15, 30 und 60 Sekunden · Keytempo"><meta property="og:description" content="Teste deine Tippgeschwindigkeit und Genauigkeit. Übe schwierige Buchstaben, vergleiche Ergebnisse und lade eine CSV-Datei herunter. Ohne Anmeldung."><link rel="icon" href="icon.svg"><title>Kostenloser Tipptest · 15, 30 und 60 Sekunden · Keytempo</title>
+<meta name="description" content="Teste deine Tippgeschwindigkeit und Genauigkeit. Übe schwierige Buchstaben, vergleiche Ergebnisse und lade eine CSV-Datei herunter. Ohne Anmeldung.">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Keytempo","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Tipptest mit Zeitmessung, Genauigkeitswert und gezieltem Buchstabentraining."}</script>
+</head>
+<body>
+<header><a class="brand" href="de.html"><svg viewBox="0 0 44 38" width="42" height="38" aria-hidden="true"><g fill="currentColor" transform="skewX(-12)"><rect x="7" y="12" width="7" height="14" rx="3.5"/><rect x="17" y="3" width="7" height="32" rx="3.5"/><rect x="27" y="8" width="7" height="22" rx="3.5"/><rect x="37" y="14" width="7" height="10" rx="3.5"/></g></svg>Keytempo</a><nav><a id="dayLink" href="#progress"><span id="dayStatus"></span><progress aria-label="Sekunden heute" id="goal" max="60" value="0"></progress></a><a href="#guide">Anleitung</a><a href="#faq">FAQ</a><a class="lang" href="index.html" lang="en" aria-label="English">EN ↗</a></nav></header>
+<main>
+<section class="title"><h1>Wie schnell <em>tippst du?</em></h1>
+<p>Tippe los und miss Tempo und Genauigkeit. Übe danach deine Fehler.</p></section>
+<section id="exercise" aria-label="Tipptest">
+<div class="row"><div class="options" role="group" aria-label="Dauer"><button data-time="15">15s</button><button data-time="30" aria-pressed="true">30s</button><button data-time="60">60s</button></div>
+<div class="stats"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 10v4l2 1M18 7l2-2"/></svg><b id="clock">30</b>s</span><span><b id="wpm">0</b> WPM</span><span><b id="accuracy">—</b>% <small>Genauigkeit</small></span></div></div>
+<div id="board">
+<div id="viewport" aria-hidden="true"><div id="prompt"></div></div>
+<label for="entry" class="sr">Tippe hier die angezeigten Wörter</label><textarea id="entry" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="read"></textarea><div id="read" class="sr"></div>
+</div>
+<div id="finished" hidden><h2 id="result"></h2><p id="mistakes"></p><div class="actions"><button id="again">Nochmal →</button><button id="practice">Fehler üben</button><button id="download">CSV speichern ↓</button></div><div id="after"><a href="#progress">Fortschritt ansehen</a></div></div>
+<div class="bottom"><span id="state" role="status">Bereit zum Tippen</span><button id="restart"><span aria-hidden="true">↻</span> Neuer Test</button></div>
+</section>
+<section class="instrument"><div id="keyboard" aria-hidden="true"></div></section>
+<div class="under"><span>Gratis · Lokal · Ohne Konto</span><button id="toggle" aria-expanded="true" aria-controls="keyboard">Tastatur ausblenden</button></div>
+<section id="history" hidden><div class="row"><h2>Diese Sitzung</h2><button id="clear">Sitzung löschen</button></div><div id="runs"></div></section>
+<section id="progress"><div class="row"><h2>Deine tägliche <em>Minute</em></h2><span id="storage"></span></div>
+ <p>Schaffe heute 60 Sekunden mit Tests oder Übungen. Aktuelle Serie · <strong id="streak"></strong></p>
+ <div id="panels"><div><h3 id="chartTitle"></h3><div id="chart"></div><p id="summary"></p></div><div><h3>Häufigste Fehler</h3><p>Aus den letzten zehn Runden</p><div id="weak"></div><button id="train">Diese Buchstaben üben →</button></div></div>
+ <div class="row"><label><input id="remember" type="checkbox"> Fortschritt im Browser speichern</label><button id="erase">Verlauf löschen</button></div>
+ <p class="note">Freiwillig. Bis zu 300 Ergebnisse mit Datum, Dauer und Fehlerhäufigkeit je Sprache. Keine Eingabetexte. Ausschalten löscht den gespeicherten Testverlauf.</p><p role="status" id="notice"></p></section><div class="details">
+<section id="guide"><h2>Anleitung</h2><ol><li>Wähle 15, 30 oder 60 Sekunden. Die markierte Taste ist als Nächstes dran. Nutze nach jedem Wort ein Leerzeichen.</li>
+<li>Korrigiere Fehler mit der Rücktaste oder tippe weiter. Eine andere Dauer oder ein Neustart löscht den aktuellen Versuch.</li>
+<li>Nach Ablauf der Zeit siehst du dein Ergebnis. Übe häufig verfehlte Buchstaben oder speichere eine CSV dieser Sitzung.</li></ol></section>
+<section id="faq"><h2>Fragen zum Tipptest</h2>
+<details open><summary>Wie wird WPM berechnet?</summary><p>Fünf richtig platzierte Zeichen einschließlich Leerzeichen zählen als Wort. 150 richtige Zeichen in 30 Sekunden ergeben 60 Wörter pro Minute. Wir runden auf ganze Zahlen.</p></details>
+<details><summary>Warum sinkt die Genauigkeit trotz Korrektur?</summary><p>Wir teilen richtige Eingaben durch alle getippten Zeichen. Korrigierte Fehler zählen mit, die Rücktaste selbst nicht. Bei 95 richtigen Eingaben von 100 erreichst du 95 %.</p></details>
+<details><summary>Wie vergleiche ich zwei Tests?</summary><p>Wähle dieselbe Dauer, dasselbe Gerät und dieselbe Sprache. Die gezielten Übungen nutzen eine andere Wortauswahl. Die Ergebnisse dienen zum Üben und sind kein Zertifikat.</p></details>
+<details><summary>Wo werden die Ergebnisse gespeichert?</summary><p>Standardmäßig bleiben Werte im Tab. Mit dem lokalen Verlauf speicherst du bis zu 300 Ergebnisse je Sprache. Ausschalten löscht diesen Verlauf. Heruntergeladene CSV-Dateien bleiben erhalten.</p></details></section></div>
+</main><footer>Keytempo <a href="#exercise">Zurück zum Test ↑</a></footer>
+<script src="app.js"></script>
+<div style="padding:34px 6%;max-width:1050px;margin:auto;color:#a5340c;font:600 15px/1.6 Arial"><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))"><a href="one-minute-typing-test.html">One-minute typing test ↗</a><a href="wpm-calculator.html">WPM and typing accuracy ↗</a><a href="typing-accuracy.html">Typing accuracy practice ↗</a><a href="pricing.html">Pricing ↗</a><a href="privacy.html">Privacy ↗</a></div></div></body></html>

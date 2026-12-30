@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 210">
+<defs>
+<g id="leaf"><path d="M0 0Q-18 -24 4 -55Q22 -14 0 0Z" fill="#9f9f71"/><path d="M0 0Q-3 -18 4 -55M0 -17L-6 -27M0 -25L7 -38" fill="none" stroke="#f9edcf"/></g>
+<g id="petal"><path d="M0 0C-16 -7 -39 -38 -24 -52Q-17 -63 -7 -57Q6 -75 15 -60Q36 -59 30 -38C29 -21 5 1 0 0Z" fill="currentColor" stroke="#892341" stroke-width=".7"/><path d="M0 0Q-16 -25 -15 -48M3 -5Q1 -31 5 -52M6 -9Q19 -30 21 -43" fill="none" stroke="#b4334e" opacity=".57"/></g>
+<g id="rose">
+<g color="#ea9c98"><use href="#petal"/><use href="#petal" transform="rotate(65)"/><use href="#petal" transform="rotate(123)"/><use href="#petal" transform="rotate(184)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(298)"/></g>
+<g color="#f8c5b7" transform="scale(.72) rotate(34)"><use href="#petal"/><use href="#petal" transform="rotate(65)"/><use href="#petal" transform="rotate(123)"/><use href="#petal" transform="rotate(184)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(298)"/></g>
+<g color="#ab344b" transform="scale(.42)"><use href="#petal"/><use href="#petal" transform="rotate(76)"/><use href="#petal" transform="rotate(142)"/><use href="#petal" transform="rotate(221)"/><use href="#petal" transform="rotate(291)"/></g>
+<circle r="9" fill="#f0b951"/><circle r="12" fill="none" stroke="#ffe39e" stroke-dasharray="2 3" stroke-width="6"/></g>
+</defs>
+<path d="M-9 177Q136 156 292 42M16 135Q112 96 136 19M124 132Q205 152 294 105M78 146Q136 192 215 188" stroke="#798059" fill="none" stroke-width="2"/>
+<use href="#leaf" transform="translate(200 95) rotate(16)"/><use href="#leaf" transform="translate(246 74) rotate(76) scale(.86)"/><use href="#leaf" transform="translate(187 138) rotate(128) scale(1.1)"/><use href="#leaf" transform="translate(130 133) rotate(98)"/><use href="#leaf" transform="translate(99 81) rotate(-28)"/><use href="#leaf" transform="translate(28 124) rotate(-20) scale(1.5)"/><use href="#leaf" transform="translate(62 161) rotate(135)"/><use href="#leaf" transform="translate(113 163) rotate(149) scale(.8)"/><use href="#leaf" transform="translate(258 122) rotate(97) scale(.72)"/>
+<use href="#rose" transform="translate(153 88) scale(.66) rotate(17)"/><use href="#rose" transform="translate(54 122) rotate(20) scale(1.15)"/><use href="#rose" transform="translate(244 122) scale(.32)"/>
+<g fill="#b83c55"><ellipse cx="290" cy="44" rx="11" ry="6" transform="rotate(-38 290 44)"/><ellipse cx="134" cy="21" rx="5" ry="10" transform="rotate(18 134 21)"/><circle cx="221" cy="188" r="6"/><circle cx="298" cy="104" r="5"/></g></svg>

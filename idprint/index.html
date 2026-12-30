@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://aleksandrg11.github.io/one-minute-desk/idprint/"><meta property="og:url" content="https://aleksandrg11.github.io/one-minute-desk/idprint/"><meta property="og:image" content="https://aleksandrg11.github.io/one-minute-desk/idprint/preview.jpg"><link rel="icon" href="favicon.svg"><meta property="og:title" content="Free 2×2 US passport photo maker &amp; DS-160 JPEG | Trimprint"><meta property="og:description" content="Crop a US passport photo to 2×2 inches and print a PDF with cut marks. Or save a 600×600 US visa JPEG. Private, free and offline."><title>Free 2×2 US passport photo maker & DS-160 JPEG | Trimprint</title>
+<meta name="description" content="Crop a US passport photo to 2×2 inches and print a PDF with cut marks. Or save a 600×600 US visa JPEG. Private, free and offline.">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Trimprint","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Local 2×2 photo cropping, print sheet PDFs and DS-160 JPEG export."}</script>
+</head><body>
+<header><strong><svg viewBox="0 0 42 42" width="37" height="37" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#2e4dff"/><path d="M9 18V10H17M25 10H33V18M33 24V32H25M17 32H9V24" stroke="white" stroke-width="3.2" fill="none"/><circle cx="21" cy="21" r="5.5" fill="#d6fa7e"/></svg>Trimprint</strong><nav><a href="#guide" data-de="Anleitung">How it works</a><a href="#sizes" data-de="Formate">Photo sizes</a><a href="pricing.html">Pricing</a><button id="lang" data-de="EN">DE</button></nav></header>
+<main>
+<section id="home">
+<div class="pitch">
+<div class="tag" data-de="GRATIS · OHNE ANMELDUNG">FREE · NO ACCOUNT NEEDED</div>
+<h1 id="promise">Make your US <em>passport photo.</em></h1>
+<p id="desc">Get two 2×2 inch photos on one 4×6 print. Save a PDF for home or a JPEG for a photo lab.</p>
+<div class="modes"><button id="choosePrint" aria-pressed="true" data-de="US-Pass · Druck">US passport · Print</button><button id="chooseVisa" aria-pressed="false" data-de="US-Visum · DS-160">US visa · DS-160</button></div>
+<button class="major pick"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V3M6 9L12 3L18 9M3 14V20H21V14"/></svg><span data-de="Foto auswählen">Choose a photo</span></button>
+<button id="try" data-de="Beispiel testen →">Try the sample →</button>
+<div class="small" data-de="Lokal im Browser · JPG, PNG oder WebP bis 24 MB">Stays on your device · JPG, PNG or WebP up to 24 MB</div>
+<div class="offer" data-de="Nur Zuschnitt. Keine Retusche oder amtliche Prüfung.">Cropping only. No retouching or official review.</div>
+</div>
+<div class="scene" aria-label="2 × 2 in · 4 × 6 in">
+<div class="paper"><img src="example.jpg" alt=""><img src="example.jpg" alt=""></div>
+<div class="head"><img src="example.jpg" alt="Synthetic portrait"><div class="measure">2″</div><div class="measure down">2″</div></div>
+<div class="sticker"><b>4×6″</b><small>PRINT SHEET</small></div><small class="caption" data-de="KI-BEISPIEL">AI SAMPLE</small>
+</div></section>
+<input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp">
+<div id="msg" role="alert"></div>
+<section id="editor" hidden>
+<div class="bar"><h2 data-de="Ausschnitt prüfen">Check your crop</h2><button id="close" data-de="Alles löschen ×">Clear all ×</button></div>
+<div class="workspace">
+<div class="work">
+<div id="frame"><canvas width="600" height="600" tabindex="0" aria-label="Drag or use arrow keys"></canvas><div id="lines"><div></div><div></div><div></div></div></div>
+<div class="toolbar"><button id="auto" data-de="Automatisch">Auto-fit</button><label><input type="checkbox" id="show" checked> <span data-de="Hilfslinien">Guides</span></label><button id="reset" data-de="Zurücksetzen">Reset</button></div>
+<label class="zoom">Zoom <input type="range" id="zoom" min="1" max="3" step=".001" value="1"></label>
+<div id="fit" role="status"></div>
+<details class="resume"><summary data-de="Ausschnitt sichern oder wiederherstellen">Save or restore this crop</summary><p data-de="Speichere nur die Einstellungen. Öffne dasselbe Original und lade die JSON-Datei. Ein zweites Foto wird nicht gespeichert.">Save only the settings. To resume, open the same original, then load your JSON file. A second portrait is not saved.</p><div class="draftBtns"><button id="settingsOut" data-de="Speichern">Save settings ↓</button><button id="settingsIn" data-de="Laden">Load settings ↑</button><input type="file" id="settingsFile" accept=".json" hidden></div><p aria-live="polite" id="resumeStatus"></p></details>
+</div>
+<div class="options">
+<div class="bar"><span id="source"></span><button class="pick" data-de="Foto wechseln">Replace photo</button></div>
+<label for="mode" data-de="Zweck">Use this for</label>
+<select id="mode"><option data-de="US-Pass · Antrag auf Papier">US passport · paper application</option><option data-de="US-Visum · DS-160">US visa · DS-160</option></select>
+<p class="hint" data-de="Ziehe das Foto oder nutze die Pfeiltasten. Richte die Linien von oben nach unten an Haaransatz oben, Augen und Kinn aus. Zoome bei Bedarf.">Drag the photo or use arrow keys. Match the lines to the top of the hair, eyes and chin. Adjust zoom as needed.</p>
+<div class="guides">
+<label><span data-de="Scheitel">Hair top</span><input id="top" type="range" value="10" min="0" max="42"></label>
+<label><span data-de="Augen">Eyes</span><input id="eyes" type="range" value="40" min="25" max="70"></label>
+<label><span data-de="Kinn">Chin</span><input id="chin" type="range" value="70" min="45" max="100"></label></div>
+<div id="measure"></div>
+<div id="print"><label for="paper" data-de="Papierformat">Paper size</label>
+<select id="paper"><option value="4x6">4 × 6 in</option><option value="10x15">10 × 15 cm</option><option>A4</option><option>Letter</option></select>
+<div id="family"><img hidden width="45" alt="" id="thumb"><button id="pin" data-de="+ Für Familienbogen vormerken">+ Keep for family sheet</button><button id="remove" hidden data-de="Entfernen">Remove</button></div>
+<div class="hint" id="extra" data-de="Kostenloser Familienbogen. Erstes Foto vormerken und zweites auswählen.">Free family sheet. Keep this crop, then choose another portrait.</div></div>
+<button class="major" id="save"></button><button hidden id="sheetJpg" data-de="JPEG für Fotolabor · 4 × 6 Zoll">Save photo lab JPEG · 4 × 6 in</button><div id="status" role="status"></div>
+<small data-de="Keine Annahmegarantie. Nur echte, unveränderte Aufnahmen verwenden.">No acceptance guarantee. Use a real, unaltered portrait.</small>
+</div>
+</div></section>
+<section class="resultRow"><div><b>01 / PDF</b><h3 data-de="Zu Hause drucken">Print at home</h3><p data-de="A4 oder Letter · 15 Fotos. Bei 100 % drucken und vor dem Schneiden nachmessen.">A4 or Letter · 15 copies. Print at 100% and measure before trimming.</p><a href="a4-passport-print.html">A4 &amp; Letter ↗</a></div><div><b>02 / JPEG</b><h3 data-de="Im Fotolabor">Take it to a lab</h3><p data-de="Zwei Bilder auf 4 × 6 Zoll. Ein oder zwei Personen, ohne automatische Korrektur.">Two photos on a 4 × 6 print. Use one or two portraits. Turn off automatic enhancements.</p><a href="family-photo-sheet.html" data-de="Zwei Personen ↗">Make a family sheet ↗</a></div><div><b>03 / DS-160</b><h3 data-de="Für das US-Visum">Use a digital photo</h3><p data-de="Ein quadratisches Visumfoto, 600 × 600 Pixel. Kein Ausdruck.">One square JPEG, 600 × 600 pixels. Use the digital photo alone, without a print border.</p><a href="ds-160-photo.html">DS-160 ↗</a></div></section><section id="guide"><div class="tag" data-de="IN DREI SCHRITTEN">THREE SIMPLE STEPS</div><h2 data-de="So entsteht dein US-Passfoto">How to make a US passport photo</h2>
+<div class="steps"><article><b>01</b><h3 data-de="Foto aufnehmen">Take a photo</h3><p data-de="Lass dich vor einer weißen oder cremefarbenen Wand fotografieren. Blick geradeaus, keine Brille, gleichmäßiges Licht. Das Foto darf höchstens sechs Monate alt sein.">Ask someone to photograph you against a plain white or off-white wall. Face forward, remove glasses and avoid shadows. Use a photo taken in the last six months.</p></article>
+<article><b>02</b><h3 data-de="Größe prüfen">Check the size</h3><p data-de="Bei 2 × 2 Zoll muss der Kopf vom Kinn bis zum höchsten Haarpunkt 1 bis 1⅜ Zoll messen. Die automatischen Linien sind Schätzungen. Prüfe sie selbst.">For a 2×2 print, the head should measure 1 to 1⅜ inches from chin to top of hair. The automatic guides are estimates. Check their positions yourself.</p></article>
+<article><b>03</b><h3 data-de="Bei 100 % drucken">Print at 100%</h3><p data-de="PDF auf passendem matten oder glänzenden Fotopapier in Originalgröße drucken. Seitenanpassung und randlose Vergrößerung deaktivieren. Vor dem Schneiden 50,8 mm kontrollieren.">Print the PDF on matching matte or glossy photo paper at actual size. Disable page fitting and borderless expansion. Measure 2 inches before trimming at the marks.</p></article></div></section>
+<section id="sizes"><div class="tag" data-de="DATEI UND FORMAT">FILE & FORMAT</div>
+<h2 data-de="Welche Datei brauche ich?">Which file should I download?</h2>
+<div class="formats">
+<article><div class="symbol">4×6″</div><h3 data-de="Fotolabor">Photo lab</h3><p data-de="Ein JPEG mit 1200 × 1800 Pixeln enthält zwei Fotos à 600 × 600 Pixel. Beim Bestellen 4 × 6 Zoll ohne automatischen Zuschnitt wählen.">One 1200 × 1800 JPEG holds two 600 × 600 photos. Order a 4×6 print with automatic cropping and enhancement turned off.</p><button data-choice="print" data-de="JPEG-Bogen erstellen →">Make a JPEG sheet →</button></article>
+<article><div class="symbol">PDF</div><h3 data-de="Zu Hause drucken">Home printer</h3><p data-de="Zwei Fotos auf 4 × 6 Zoll oder 10 × 15 cm. A4 und Letter bieten Platz für 15. Für zwei Personen das erste Foto vormerken und das zweite laden.">Get two copies on 4×6 or 10×15 cm, or 15 on A4 or Letter. For two people, keep the first crop and replace the portrait with the second.</p><button data-choice="print" data-de="PDF erstellen →">Make a print PDF →</button></article>
+<article><div class="symbol">JPG</div><h3 data-de="US-Visum · DS-160">US visa · DS-160</h3><p data-de="Ein quadratisches JPEG mit 600 × 600 Pixeln und maximal 240.000 Bytes. Das digitale Visumfoto ist kein Druckbogen.">Download a single square JPEG at 600 × 600 pixels and up to 240,000 bytes. Use the digital portrait for the visa form instead of a print sheet.</p><button data-choice="visa" data-de="Visumfoto erstellen →">Make a visa JPEG →</button></article>
+</div></section>
+<section id="check"><div class="tag" data-de="VOR DER AUFNAHME">BEFORE YOU START</div>
+<h2 data-de="Das Original zählt">Start with a clear portrait</h2>
+<div class="checkgrid"><div><h3 data-de="Gleichmäßiges Licht">Even light</h3><p data-de="Blicke in Richtung Fenster. Halte Abstand zur Wand, damit kein Schatten entsteht. Bei Schatten ein neues Foto aufnehmen.">Face a window and step away from the wall to avoid casting a shadow. If shadows remain, move and take another photo.</p></div>
+<div><h3 data-de="Augen sichtbar">Eyes visible</h3><p data-de="Sieh direkt in die Kamera. Beide Augen müssen geöffnet und sichtbar sein. Vermeide Filter und Beauty-Modi.">Look straight at the camera with both eyes open and visible. Turn off filters and beauty modes before taking the photo.</p></div>
+<div><h3 data-de="Platz zum Zuschneiden">Room to crop</h3><p data-de="Lass über dem Kopf und neben den Schultern Platz. Fehlt ein Teil des Kopfs, nimm das Foto neu auf.">Keep some background above your hair and around both shoulders. Retake the photo if the top of your head is cut off.</p></div>
+<div><h3 data-de="Schärfe prüfen">Check the details</h3><p data-de="Nutze das scharfe Original. Mindestens 600 Pixel pro Seite sind erforderlich. Zum Zoomen braucht man mehr Auflösung.">Use the original, in-focus file. Both sides need at least 600 pixels. Start with a larger image to leave room for zooming.</p></div></div></section>
+<section id="faq"><h2 data-de="Häufige Fragen">Common questions</h2>
+<details open><summary data-de="Was kostet der Download?">How much does it cost?</summary><p data-de="Alle Downloads sind kostenlos. Keine Anmeldung, keine Karte, kein Wasserzeichen. Das Fotolabor berechnet seine eigenen Druckkosten.">All downloads are free, including family sheets. No sign-up, card or watermark. A photo lab charges separately for printing.</p></details>
+<details><summary data-de="Wie viele Passfotos passen auf 4 × 6 Zoll?">How many 2×2 photos fit on a 4×6 print?</summary><p data-de="Trimprint platziert zwei Fotos mit Platz zum Schneiden. Sechs würden den gesamten Bogen ohne Rand füllen.">Trimprint places two copies with safe space for trimming. Six would fill the entire sheet without any margins.</p></details>
+<details><summary data-de="Kann ich das Bild für eine Online-Verlängerung verwenden?">Can I use this for online US passport renewal?</summary><p data-de="Nein. Dort das unbeschnittene Original verwenden. Die JPEG-Funktion ist für DS-160 vorgesehen und erzeugt 600 × 600 Pixel mit höchstens 240.000 Bytes.">No. Submit your original uncropped photo for that process. The JPEG option is for DS-160 and produces 600×600 pixels at most 240,000 bytes.</p></details>
+<details><summary data-de="Ist das für deutsche Pässe geeignet?">Does this cover German passports?</summary><p data-de="Nein. Beide Formate sind für US-Verfahren gedacht. Die deutsche Bedienoberfläche ändert die Formate nicht.">No. Both presets are for US applications. The German interface changes the language only.</p></details>
+<details><summary data-de="Wohin geht mein Bild?">Where does my portrait go?</summary><p data-de="Dein Bild bleibt im Browser. Die lokale Gesichtserkennung schätzt die Position. Keine Retusche, keine Hintergrundänderung. Mit „Alles löschen“ entfernst du die Sitzung. Downloads bleiben auf deinem Gerät.">Your browser estimates facial position on this device. We do not upload, retouch or replace backgrounds. Clear all removes the session from view. Downloaded files remain on your device.</p></details>
+</section><div class="again"><h2 data-de="Bereit für dein Foto?">Ready for your photo?</h2><button class="major pick" data-de="Foto auswählen">Choose a photo</button></div>
+<footer><strong>Trimprint</strong><span data-de="Unabhängiges Werkzeug · US-Vorgaben">Independent tool · US guidance</span><a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html">Passport ↗</a><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html">Visa ↗</a></footer></main><div style="max-width:1020px;margin:42px auto;padding:0 6%;font:600 16px/1.65 Manrope,Arial;color:#284aea"><h2 style="font:800 27px/1.1 Manrope,Arial;color:#171b29;margin:0 0 18px">Tools &amp; guides</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px"><a href="us-passport-photo-4x6.html">US passport photo on a 4×6 sheet ↗</a><a href="ds-160-photo.html">DS-160 visa photo JPEG ↗</a><a href="family-photo-sheet.html">Print two different passport photos together ↗</a><a href="a4-passport-print.html">2×2 inch passport photos on A4 or Letter ↗</a><a href="privacy.html">Privacy &amp; limits ↗</a><a href="pricing.html">Pricing ↗</a></div></div><aside style="text-align:center;margin:34px auto;max-width:88%;font:600 17px/1.45 Manrope,Arial,sans-serif"><a style="color:inherit;text-decoration:underline" href="guide.html">How do I print two 2×2 photos on a 4×6 sheet? →</a></aside>
+<script src="example.js"></script><script src="export.js"></script><script src="app.js"></script><div style="margin:20px auto 42px;text-align:center;padding:0 18px"><a href="how-to.html" style="font:700 16px/1.5 Arial;color:#364ba0;text-decoration:underline">Restore a passport photo crop →</a></div></body></html>

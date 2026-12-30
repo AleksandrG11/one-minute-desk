@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="en" href="https://aleksandrg11.github.io/one-minute-desk/keytempo/"><link rel="alternate" hreflang="de" href="https://aleksandrg11.github.io/one-minute-desk/keytempo/de.html"><link rel="canonical" href="https://aleksandrg11.github.io/one-minute-desk/keytempo/"><meta property="og:url" content="https://aleksandrg11.github.io/one-minute-desk/keytempo/"><meta property="og:image" content="https://aleksandrg11.github.io/one-minute-desk/keytempo/preview.jpg"><meta property="og:title" content="Free typing speed test | 15, 30 &amp; 60 seconds · Keytempo"><meta property="og:description" content="Check your typing speed in words per minute and your accuracy. Practice missed keys, compare runs and save results as a CSV. No account or upload."><link rel="icon" href="icon.svg"><title>Free typing speed test | 15, 30 &amp; 60 seconds · Keytempo</title>
+<meta name="description" content="Check your typing speed in words per minute and your accuracy. Practice missed keys, compare runs and save results as a CSV. No account or upload.">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Keytempo","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A timed typing speed test with accuracy feedback and focused practice for missed keys."}</script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 44 38" width="42" height="38" aria-hidden="true"><g fill="currentColor" transform="skewX(-12)"><rect x="7" y="12" width="7" height="14" rx="3.5"/><rect x="17" y="3" width="7" height="32" rx="3.5"/><rect x="27" y="8" width="7" height="22" rx="3.5"/><rect x="37" y="14" width="7" height="10" rx="3.5"/></g></svg>Keytempo</a><nav><a id="dayLink" href="#progress"><span id="dayStatus"></span><progress aria-label="Daily seconds" id="goal" max="60" value="0"></progress></a><a href="#guide">How it works</a><a href="#faq">FAQ</a><a class="lang" href="de.html" lang="de" aria-label="Deutsch">DE ↗</a></nav></header>
+<main>
+<section class="title"><h1>Test your <em>typing speed.</em></h1>
+<p>Start typing to measure speed and accuracy. Then train the keys you miss.</p></section>
+<section id="exercise" aria-label="Typing test">
+<div class="row"><div class="options" role="group" aria-label="Duration"><button data-time="15">15s</button><button data-time="30" aria-pressed="true">30s</button><button data-time="60">60s</button></div>
+<div class="stats"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 10v4l2 1M18 7l2-2"/></svg><b id="clock">30</b>s</span><span><b id="wpm">0</b> WPM</span><span><b id="accuracy">—</b>% <small>accuracy</small></span></div></div>
+<div id="board">
+<div id="viewport" aria-hidden="true"><div id="prompt"></div></div>
+<label for="entry" class="sr">Type the displayed words here</label><textarea id="entry" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="read"></textarea><div id="read" class="sr"></div>
+</div>
+<div id="finished" hidden><h2 id="result"></h2><p id="mistakes"></p><div class="actions"><button id="again">Try again →</button><button id="practice">Practice missed keys</button><button id="download">Save CSV ↓</button></div><div id="after"><a href="#progress">See your progress</a></div></div>
+<div class="bottom"><span id="state" role="status">Ready to type</span><button id="restart"><span aria-hidden="true">↻</span> New test</button></div>
+</section>
+<section class="instrument"><div id="keyboard" aria-hidden="true"></div></section>
+<div class="under"><span>Free · No account · Runs on your device</span><button id="toggle" aria-expanded="true" aria-controls="keyboard">Hide keyboard</button></div>
+<section id="history" hidden><div class="row"><h2>This session</h2><button id="clear">Clear session</button></div><div id="runs"></div></section>
+<section id="progress"><div class="row"><h2>Your daily <em>minute</em></h2><span id="storage"></span></div>
+ <p>Finish 60 seconds of tests or drills today. Current streak · <strong id="streak"></strong></p>
+ <div id="panels"><div><h3 id="chartTitle"></h3><div id="chart"></div><p id="summary"></p></div><div><h3>Most missed letters</h3><p>Across your last ten runs</p><div id="weak"></div><button id="train">Practice these letters →</button></div></div>
+ <div class="row"><label><input id="remember" type="checkbox"> Remember progress in this browser</label><button id="erase">Clear history</button></div>
+ <p class="note">Optional. Saves up to 300 scores, dates, durations and missed letter counts for this language. No typed text. Turn off to erase saved test history.</p><p role="status" id="notice"></p></section><div class="details">
+<section id="guide"><h2>How it works</h2><ol><li>Choose 15, 30 or 60 seconds. The highlighted key is next. Type a space after each word.</li>
+<li>Correct mistakes with Backspace or keep going. Switching duration or starting a new test clears the active attempt.</li>
+<li>See your score when time runs out. Practice words with your most missed letters, or save a CSV of the current session.</li></ol></section>
+<section id="faq"><h2>Typing test FAQ</h2>
+<details open><summary>How is WPM calculated?</summary><p>Five correctly placed characters count as one word, including spaces. In 30 seconds, 150 correct characters give you 60 words per minute. We round to the nearest whole number.</p></details>
+<details><summary>Why did my accuracy drop after a correction?</summary><p>Accuracy counts correct keystrokes divided by all characters entered. A corrected mistake stays in that history. Backspace itself does not count. For example, 95 correct entries in 100 attempts give 95%.</p></details>
+<details><summary>How can I compare two runs?</summary><p>Use the same duration, device and language. Focused practice uses a different mix of words. Scores are for personal practice, not a verified typing certificate.</p></details>
+<details><summary>Where are my results stored?</summary><p>By default, scores stay in this tab. Turn on local history to keep the last 300 runs for this language. Switching it off removes saved history. Downloaded CSV files remain on your device.</p></details></section></div>
+</main><footer>Keytempo <a href="#exercise">Back to the test ↑</a></footer>
+<script src="app.js"></script>
+<div style="padding:34px 6%;max-width:1050px;margin:auto;color:#a5340c;font:600 15px/1.6 Arial"><div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))"><a href="one-minute-typing-test.html">One-minute typing test ↗</a><a href="wpm-calculator.html">WPM and typing accuracy ↗</a><a href="typing-accuracy.html">Typing accuracy practice ↗</a><a href="pricing.html">Pricing ↗</a><a href="privacy.html">Privacy ↗</a></div></div><div style="margin:20px auto 42px;text-align:center;padding:0 18px"><a href="how-to.html" style="font:700 16px/1.5 Arial;color:#364ba0;text-decoration:underline">Daily typing practice →</a></div></body></html>
