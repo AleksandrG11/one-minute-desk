@@ -158,6 +158,7 @@ function clearPhoto(){
  sourceURL=null;asset=null;photo.removeAttribute('src');canvas.width=canvas.height=1;drag=null;inputBytes=0;inputType='';
 }
 async function loadFile(file){
+ if(!dialog.open&&asset)finishClose();
  const id=++attempt;
  const example=!file;feedback();
  if(!example){
@@ -192,7 +193,9 @@ async function loadFile(file){
 choose.onchange=()=>{feedback();syncSelect()};syncSelect();
 mode.onchange=()=>{token++;const previous=choose.value;choose.value=mode.value;syncSelect();if(demo&&[previous,mode.value].includes('ukprint'))loadFile();else describe()};
 $('close').onclick=()=>dialog.close();
-dialog.onclose=()=>{
+dialog.onclose=finishClose;
+function finishClose(){
+ if(dialog.open||!asset)return;
  const notice=downloadNotice;
  attempt++;token++;clearPhoto();fileInput.value='';
  $('editstatus').textContent='';$('editstatus').hidden=true;$('editstatus').classList.remove('success');
