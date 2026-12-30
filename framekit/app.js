@@ -35,19 +35,39 @@ function feedback(msg='',success=false){
  const target=dialog.open?$('editstatus'):$('status');
  target.textContent=msg;target.hidden=!msg;target.classList.toggle('success',success);
 }
+const compare=$('compare');
+if(compare){
+ const track=compare.parentNode;
+ const set=()=>{track.style.setProperty('--split',compare.value+'%');compare.setAttribute('aria-valuetext',compare.value+' percent crop visible')};
+ compare.oninput=set;set();
+ const param=new URLSearchParams(location.search).get('document');
+ if(Object.keys(sizes).includes(param)||['uk','usrenew'].includes(param))choose.value=param;
+}
+function eyeUpdate(){
+ const visa=mode.value==='visa', y=+$('eyeLine').value;
+ $('eyeRow').hidden=!visa;
+ $('grid').style.setProperty('--eye',visa?y+'%':'42%');
+ const text=visa?' Eyes at '+(100-y)+'% from the bottom. '+(y>=31&&y<=44?'Within the 56–69% guide if aligned.':'Align the eyes 56–69% from the bottom.'):'';
+ $('eyeGuide').textContent='';
+ let note=$('eyeNote');
+ if(!note){note=document.createElement('output');note.id='eyeNote';note.setAttribute('aria-live','polite');$('height').after(note)}
+ note.textContent=text;
+}
+$('eyeLine').oninput=()=>{$('frame-guides').checked=true;$('grid').hidden=false;measuring()};
+
 function measuring(){
- const top=+$('hair').value,bottom=+$('chin').value,span=bottom-top;
+ eyeUpdate();const top=+$('hair').value,bottom=+$('chin').value,span=bottom-top;
  $('grid').style.setProperty('--hair',top+'%');
  $('grid').style.setProperty('--chin',bottom+'%');
  const ok=span>=50&&span<=(mode.value==='usprint'?68.75:69);
  $('height').textContent=span<=0?'Place the chin line below the hair line.':(mode.value==='usprint'?(span/50).toFixed(2)+' in':Math.round(6*span)+' px')+' · '+span+'% of height · '+(ok?'Within the head-height range if aligned.':'Adjust the zoom or use a different original.');
 }
-function resetRulers(){
+function resetRulers(){ $('eyeLine').value=38;
  $('hair').value=12;$('chin').value=73;
  measuring();$('height').textContent='Place the two lines at the top of the hair and bottom of the chin. Recheck after moving the photo.';
 }
 for(const h of ['hair','chin'])$(h).oninput=()=>{$('frame-guides').checked=true;$('grid').hidden=false;measuring()};
-$('measure').ontoggle=()=>{if($('measure').open){$('grid').hidden=false;$('frame-guides').checked=true}};
+$('measure').ontoggle=()=>{eyeUpdate();if($('measure').open){$('grid').hidden=false;$('frame-guides').checked=true}};
 function resetCrop(){
  feedback();
  resetRulers();
@@ -55,6 +75,7 @@ function resetCrop(){
  draw();
 }
 function draw(){
+ token++; $('review').hidden=true;
  if(!asset||asset.metadataOnly||isCheck())return;
  const {naturalWidth:w,naturalHeight:h}=asset;
  const ratio=Math.max(canvas.width/w,canvas.height/h)*Number(zoom.value);
@@ -77,18 +98,18 @@ function hint(){
  const n=(small?{'4x6':6,'10x15':6,A4:30,Letter:28}:{'4x6':2,'10x15':2,A4:15,Letter:15})[paper.value];
  return n+' copies · '+(small?'35 × 45 mm':'2 × 2 inches')+'. Print at 100% (Actual size), with Fit to page off.';
 }
-function setFormat(pdf){
+function setFormat(pdf){ token++; $('review').hidden=true;
  feedback();asPDF=pdf;
  $('jpg').setAttribute('aria-pressed',String(!pdf));$('pdf').setAttribute('aria-pressed',String(pdf));
  $('paperbox').hidden=!pdf;$('save').querySelector('span').textContent=pdf?'Download print PDF':'Download JPEG';
  $('output').textContent=hint();draw();
 }
-function describe(){
+function describe(keep=false){ $('review').hidden=true;
  if(!asset)return;
  const v=mode.value,w=asset.naturalWidth,h=asset.naturalHeight;
  const check=isCheck(),fixed=isFixed(),unavailable=!!asset.metadataOnly;
  $('edithead').textContent=check?'Check the original':fixed?'Prepare a print sheet':'Frame your photo';
- $('demo').hidden=!demo;$('official').hidden=!refs[v];$('official').href=refs[v]||'#';
+ const swap=dialog.querySelector('.swap');swap.classList.toggle('useOwn',demo);swap.textContent=demo?'Use my own photo':'Choose another photo';$('demo').hidden=!demo;$('official').hidden=!refs[v];$('official').href=refs[v]||'#';
  const format=({'image/jpeg':'JPEG','image/png':'PNG','image/webp':'WebP','image/heic':'HEIC / HEIF'})[inputType];
  const fileSize=(inputBytes/1000).toLocaleString('en-US',{maximumFractionDigits:3});
  $('stats').textContent=(demo?'Sample':'Original')+' · '+format+(unavailable?'':' · '+w+' × '+h+' px')+(inputBytes?' · '+fileSize+' KB':'');
@@ -128,9 +149,9 @@ function describe(){
   $('savebox').hidden=true;canvas.hidden=true;photo.hidden=false;photo.src=asset.src;
   feedback('Choose an existing 35 × 45 mm photo with a 7:9 ratio. This file has different proportions.'); return;
  }
- paper.value=v==='ukprint'||v==='eu'?'10x15':'4x6';
+ if(!keep)paper.value=v==='ukprint'||v==='eu'?'10x15':'4x6';
  zoom.max=Math.max(2,Math.min(6,Math.min(w/canvas.width,h/canvas.height)*1.5));
- resetCrop();setFormat(v!=='visa');
+ resetCrop();setFormat(keep?asPDF:v!=='visa');
 }
 function clearPhoto(){
  if(sourceURL)URL.revokeObjectURL(sourceURL);
@@ -164,9 +185,9 @@ async function loadFile(file){
  }
  if(id!==attempt){if(!example)URL.revokeObjectURL(url);return}
  if(img.metadataOnly)URL.revokeObjectURL(url);
- token++;clearPhoto();asset=img;inputBytes=file?.size||0;inputType=file?.type||'image/jpeg';demo=example;sourceURL=example||img.metadataOnly?null:url;
+ const keep=dialog.open&&mode.value===choose.value&&!$('savebox').hidden;token++;clearPhoto();asset=img;inputBytes=file?.size||0;inputType=file?.type||'image/jpeg';demo=example;sourceURL=example||img.metadataOnly?null:url;
  mode.value=choose.value;syncSelect();if(!dialog.open)dialog.showModal();
- describe();dialog.scrollTop=0;
+ describe(keep);dialog.scrollTop=0;
 }
 choose.onchange=()=>{feedback();syncSelect()};syncSelect();
 mode.onchange=()=>{token++;const previous=choose.value;choose.value=mode.value;syncSelect();if(demo&&[previous,mode.value].includes('ukprint'))loadFile();else describe()};
@@ -203,7 +224,7 @@ $('save').onclick=async()=>{
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='framekit-'+(demo?'sample-':'')+names[v]+(pdf?'-'+page+'.pdf':'.jpg');
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  const warn=!pdf&&jpg.size<54000;
+  if(!demo){$('review').hidden=false;$('reviewText').textContent=pdf?'Print at actual size. Measure a cutout before using it. If the size is off, turn off Fit to page.':'Open the saved file to check detail. The visa portal makes the final decision.';}const warn=!pdf&&jpg.size<54000;
   const message=(demo?'Sample download requested. ':'Download requested. ')+(pdf?blob.copies+' photos · PDF': '600 × 600 JPEG')+' · '+(blob.size/1000).toFixed(1)+' KB. '+(warn?'May exceed the recommended 20:1 compression ratio. Check the original.':demo?'For demonstration only. Do not submit.':'Check your browser’s downloads before use.');
   feedback(message,!warn);
   downloadNotice={message,success:!warn};

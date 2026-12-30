@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stamp Multiple PDFs and Continue a Bates Sequence | Folio Register</title><meta name="description" content="Select PDFs, set the prefix and page order, then download one numbered PDF and a separate CSV index.">
+<link rel="canonical" href="https://aleksandrg11.github.io/one-minute-desk/bates-pages/studio.html"><link rel="icon" href="icon.svg">
+<meta name="referrer" content="no-referrer"><meta property="og:url" content="https://aleksandrg11.github.io/one-minute-desk/bates-pages/studio.html"><meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Folio Register"><meta property="og:title" content="Stamp Multiple PDFs and Continue a Bates Sequence | Folio Register"><meta property="og:description" content="Select PDFs, set the prefix and page order, then download one numbered PDF and a separate CSV index.">
+<meta property="og:image" content="https://aleksandrg11.github.io/one-minute-desk/bates-pages/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Stamp Multiple PDFs and Continue a Bates Sequence | Folio Register"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://aleksandrg11.github.io/one-minute-desk/bates-pages/studio.html", "name": "Stamp Multiple PDFs and Continue a Bates Sequence | Folio Register", "description": "Select PDFs, set the prefix and page order, then download one numbered PDF and a separate CSV index.", "inLanguage": "en", "image": "https://aleksandrg11.github.io/one-minute-desk/bates-pages/preview.png"}</script>
+<link rel="stylesheet" href="site.css"><script defer src="pdf-lib.min.js"></script><script defer src="app.js"></script><script defer src="flow.js"></script></head><body class="folio inner">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bound"><a class="wordmark" href="./">Folio Register</a><nav><a href="./">Overview</a><a href="guide.html">Guide</a></nav></div></header>
+<main id="main" class="bound"><div class="intro"><h1>Bates numbering for PDFs</h1><p>Number a batch in order and get a CSV file index. Files stay in your browser.</p></div>
+<div class="desk"><form id="editor" novalidate>
+<div id="drop"><button type="button" class="primary">Choose PDFs</button> or drop files here<input id="docs" type="file" hidden accept=".pdf,application/pdf" multiple><p>Up to 20 PDFs · 40 MB total · 500 pages</p></div>
+<div id="queue"></div>
+<h2>Stamp settings</h2><div class="fields">
+<label>Prefix<input id="prefix" value="CASE-" maxlength="32"></label><label>Start number<input type="number" id="first" value="1" min="0"></label><label>Digits<input type="number" id="digits" value="5" min="1" max="10"></label>
+<label>Position<select id="corner"><option>Bottom right</option><option>Bottom left</option><option>Top right</option><option>Top left</option></select></label></div>
+<details><summary>More options</summary><div class="fields options">
+<label>Order<select id="order"><option>As picked</option><option>Filename A–Z</option><option>Filename Z–A</option></select></label>
+<label>Type (pt)<input type="number" id="size" value="10" min="6" max="24"></label>
+<label>Inset (pt)<input type="number" id="inset" value="24" min="5" max="140"></label></div></details>
+<details id="continued"><summary>Continue from a previous CSV</summary><p>Use a seven-column Folio Register index. This protects the previous range while the CSV is attached.</p><label class="picker">Choose CSV<input type="file" id="previous" accept=".csv,text/csv"></label><button type="button" id="removePrevious" hidden>Remove CSV</button></details>
+<div id="history" role="status"></div><div id="error" role="alert"></div>
+<div class="actions"><button type="submit" id="stamp" class="primary">Stamp PDFs</button><button type="button" id="demo">Try sample</button><button type="button" id="clear">Clear</button></div>
+</form>
+<section class="proof" id="preview"><div id="status" role="status"></div>
+<div class="stack"><div class="page" id="sheet"><strong id="paperTitle">Exhibit A</strong><p>Position guide only.<br>Check the finished PDF for overlapping text<br>before you share it.</p><b id="stampText"></b></div></div>
+<div id="index"></div><div id="export" aria-live="polite"></div></section></div>
+<section class="story"><h2>How does Bates numbering work?</h2><div><p>Each page gets the next number in sequence, even when a new file begins. The CSV records every file’s start and end.</p><p>Use flat, unsigned PDFs. Check page order and make sure the marks don’t cover important content. Forms, signatures and bookmarks are not preserved.</p><a href="guide.html">See a two-file example</a></div></section>
+</main>
+<footer class="bound"><a href="./">Folio Register</a><a href="./#privacy">Privacy &amp; limits</a><a href="guide.html">Guide</a><a href="studio.html">Start numbering</a></footer></body></html>
